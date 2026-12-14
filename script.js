@@ -224,8 +224,17 @@ const feedback = document.querySelector("#feedback");
 const next = document.querySelector("#next");
 const instructions = document.querySelector("#instructions");
 const sound = document.querySelector("#sound");
+const timed = document.querySelector("#timed");
+const timer = document.querySelector("#timer");
+const seconds = document.querySelector("#seconds");
+const timeFill = document.querySelector("#time-fill");
 
 const roundSize = 10;
+const timeLimit = 20000;
+const timedOut = -1;
+let timerId;
+let deadline;
+let timeLeft;
 let round = [];
 let difficulty = "Easy";
 let current = 0;
@@ -269,7 +278,25 @@ function updateScore() {
   scoreLabel.textContent = "Score " + score + " / " + round.length;
 }
 
-function showQuestion() {
+function drawTimer() {
+  const label = Math.ceil(timeLeft / 1000) + "s";
+  if (seconds.textContent !== label) seconds.textContent = label;
+  timeFill.style.transform = "scaleX(" + timeLeft / timeLimit + ")";
+  timer.classList.toggle("urgent", timeLeft <= 5000);
+}
+
+function tick() {
+  timeLeft = Math.max(0, deadline - Date.now());
+  if (timeLeft === 0) {
+    checkAnswer(timedOut);
+    return;
+  }
+  drawTimer();
+  timerId = setTimeout(tick, Math.min(50, timeLeft));
+}
+
+function showQuestion(savedGame) {
+  clearTimeout(timerId);
   cover.hidden = true;
   quiz.hidden = false;
   const question = round[current];
@@ -297,10 +324,24 @@ function showQuestion() {
 
   window.scrollTo(0, 0);
   progress.focus({ preventScroll: true });
+  timer.hidden = !timed.checked;
+  if (savedGame?.selectedAnswer != null) {
+    timeLeft = savedGame.timeLeft;
+    checkAnswer(savedGame.selectedAnswer, true);
+  } else if (timed.checked) {
+    deadline = savedGame?.deadline ?? Date.now() + timeLimit;
+    tick();
+  }
 }
 
 function checkAnswer(selected, restoring = false) {
   if (selectedAnswer !== null) return;
+  clearTimeout(timerId);
+  if (timed.checked) {
+    if (!restoring) timeLeft = Math.max(0, deadline - Date.now());
+    if (timeLeft === 0) selected = timedOut;
+    drawTimer();
+  }
   selectedAnswer = selected;
   const question = round[current];
   const correct = question.options.indexOf(question.answer);
@@ -311,13 +352,14 @@ function checkAnswer(selected, restoring = false) {
   for (const button of options.children) button.disabled = true;
   options.children[correct].classList.add("right");
   options.children[correct].firstChild.textContent = "✓";
-  if (!isRight) {
+  if (!isRight && selected !== timedOut) {
     options.children[selected].classList.add("wrong");
     options.children[selected].firstChild.textContent = "✕";
   }
 
   const verdict = document.createElement("strong");
-  verdict.textContent = (isRight ? "Correct! " : "Not quite. ") + "The answer is " + question.answer.toLowerCase() + ".";
+  const result = selected === timedOut ? "Time’s up!" : isRight ? "Correct!" : "Not quite.";
+  verdict.textContent = result + " The answer is " + question.answer.toLowerCase() + ".";
   feedback.className = isRight ? "right" : "wrong";
   feedback.append(verdict, question.explanation);
   next.hidden = false;
@@ -333,7 +375,7 @@ function finishGame() {
   intro.hidden = true;
   cover.hidden = false;
   results.hidden = false;
-  document.querySelector("#final-difficulty").textContent = difficulty + " mode";
+  document.querySelector("#final-difficulty").textContent = difficulty + (timed.checked ? " · Timed" : " mode");
   document.querySelector("#final-score").textContent = score + " / " + round.length;
 
   let message;
@@ -408,7 +450,10 @@ const savedGameKey = "fallacy-detective:guide";
 
 document.querySelector(".page-nav").addEventListener("click", event => {
   if (quiz.hidden || !event.target.closest("a") || event.ctrlKey || event.metaKey) return;
-  const game = { round, current, score, difficulty, selectedAnswer, soundOn: sound.ariaPressed === "true" };
+  const game = {
+    round, current, score, difficulty, selectedAnswer, soundOn: sound.ariaPressed === "true",
+    timed: timed.checked, deadline, timeLeft
+  };
   try {
     sessionStorage.setItem(savedGameKey, JSON.stringify(game));
   } catch {
@@ -430,7 +475,7 @@ window.addEventListener("pageshow", () => {
   round = game.round;
   current = game.current;
   score = game.score;
+  timed.checked = Boolean(game.timed);
   setSound(game.soundOn);
-  showQuestion();
-  if (game.selectedAnswer !== null) checkAnswer(game.selectedAnswer, true);
+  showQuestion(game);
 });

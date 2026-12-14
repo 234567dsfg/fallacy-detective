@@ -64,12 +64,17 @@
             Hard
           </label>
         </div>
+        <label class="timed-mode">
+          <span id="timed-label">Timed mode</span>
+          <input id="timed" type="checkbox" role="switch" aria-labelledby="timed-label" aria-describedby="time-limit">
+          <span id="time-limit">20s per question</span>
+        </label>
         <div class="actions">
           <button class="primary" id="start">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5c0-1.8 1.6-2.6 3.1-1.7l12 7.5a2 2 0 0 1 0 3.4l-12 7.5c-1.5.9-3.1.1-3.1-1.7Z"/></svg>
             Start
           </button>
-          <span class="details"><span id="count"></span><span class="dot" aria-hidden="true"></span>No timer</span>
+          <span class="details" id="count"></span>
         </div>
       </div>
 
@@ -211,6 +216,14 @@
       </div>
       <div class="progress-track" id="track" aria-hidden="true"></div>
       <blockquote id="argument"></blockquote>
+      <div id="timer" role="timer" aria-label="Time remaining" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="13.5" r="8.5"/>
+          <path d="M10 2h4m-2 0v3m6 2.5 1.5-1.6M12 9v4.5l3 1.5"/>
+        </svg>
+        <span id="seconds"></span>
+        <div class="time-track" aria-hidden="true"><div id="time-fill"></div></div>
+      </div>
       <h3 id="prompt">Which fallacy is this?</h3>
       <div id="options" role="group" aria-labelledby="prompt"></div>
       <div id="feedback" role="status" aria-atomic="true"></div>
@@ -230,7 +243,8 @@
       <li>Choose <b>Easy</b> for distinct choices or <b>Hard</b> for fallacies that are easy to mix up.</li>
       <li>Read the argument and pick one of the four fallacies.</li>
       <li>Check the explanation. You earn one point for each correct answer.</li>
-      <li>Select <b>Next</b> to continue. There’s no time limit.</li>
+      <li>In <b>Timed mode</b>, you have 20 seconds per question. If time runs out, you get no point and can still read the explanation.</li>
+      <li>Select <b>Next</b> when you’re ready to continue.</li>
     </ol>
     <p class="shortcuts">Use <kbd>A</kbd> – <kbd>D</kbd> to answer and <kbd>Enter</kbd> to continue.</p>
   </dialog>
