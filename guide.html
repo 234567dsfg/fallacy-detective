@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="language.js" defer></script>
+  <script src="guide.js" defer></script>
 </head>
 <body id="top">
   <header class="toolbar">
@@ -18,21 +20,28 @@
         <path d="M7 14a8 8 0 0 1 7-7m9 16 3 3"/>
         <path d="m26 26 6 6" stroke-width="5"/>
       </svg>
-      <span>Fallacy Detective</span>
+      <span data-text="title">Fallacy Detective</span>
     </div>
-    <nav class="page-nav" aria-label="Main">
-      <a href="index.html">Play</a>
-      <a href="guide.html" aria-current="page">Guide</a>
+    <nav class="page-nav" aria-label="Main" data-label="navigation">
+      <a href="index.html"><span data-text="play">Play</span></a>
+      <a href="guide.html" aria-current="page"><span data-text="guide">Guide</span></a>
     </nav>
-    <div class="jump">
-      <select aria-label="Jump to a fallacy">
-        <option value="">Jump to</option>
-      </select>
+    <div class="tools">
+      <div class="languages" role="group" aria-label="Language" data-label="language">
+        <button type="button" lang="en" data-lang="en" aria-pressed="true">English</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" lang="zh-CN" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <div class="jump">
+        <select aria-label="Jump to a fallacy" data-label="jumpLabel">
+          <option value="" data-text="jump">Jump to</option>
+        </select>
+      </div>
     </div>
   </header>
 
   <main class="guide">
-    <h1>Fallacy <span>Guide</span></h1>
+    <h1><span data-text="first">Fallacy</span> <span data-text="guide">Guide</span></h1>
 
     <div class="entries">
       <article id="ad-hominem" tabindex="-1">
@@ -42,11 +51,11 @@
             <path d="M2 28v-2a10 9 0 0 1 20 0v2Z" fill="var(--gold)"/>
             <path d="m24 3-3 7h5l-2 7 7-10h-5l2-4Z" fill="#f2ba58"/>
           </svg>
-          Ad hominem
+          <span>Ad hominem</span>
         </h2>
-        <p>Someone dismisses an argument by attacking the person who made it.</p>
-        <p class="example">“Ignore Ben’s plan to cut food waste. He still lives with his parents.”</p>
-        <p class="tip"><strong>Spot it</strong> Would the objection still stand if someone else made the same point?</p>
+        <p class="definition"></p>
+        <p class="example"></p>
+        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="appeal-to-authority" tabindex="-1">
@@ -56,11 +65,11 @@
             <circle cx="16" cy="12" r="10" fill="#d9a555"/>
             <path d="m16 6 1.7 3.5 4 .6-2.9 2.8.7 4-3.5-2-3.5 2 .7-4-2.9-2.8 4-.6Z" fill="white" stroke-width="1.5"/>
           </svg>
-          Appeal to authority
+          <span>Appeal to authority</span>
         </h2>
-        <p>A person’s fame or rank is used as proof of a claim outside their area of expertise.</p>
-        <p class="example">“A famous actor says this bridge is safe. That settles it for me.”</p>
-        <p class="tip"><strong>Spot it</strong> What qualifies this person to answer this specific question?</p>
+        <p class="definition"></p>
+        <p class="example"></p>
+        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="bandwagon" tabindex="-1">
@@ -72,11 +81,11 @@
             <circle cx="16" cy="9" r="5" fill="var(--gold)"/>
             <path d="M8 28v-5a8 8 0 0 1 16 0v5Z" fill="var(--gold)"/>
           </svg>
-          Bandwagon
+          <span>Bandwagon</span>
         </h2>
-        <p>An idea is treated as true or a choice as right just because it’s popular.</p>
-        <p class="example">“That rumor has thousands of shares. It has to be true.”</p>
-        <p class="tip"><strong>Spot it</strong> Set the popularity aside. What evidence is left?</p>
+        <p class="definition"></p>
+        <p class="example"></p>
+        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="circular-reasoning" tabindex="-1">
@@ -85,11 +94,11 @@
             <path d="M5 13A12 12 0 0 1 26 9L30 5v11H19l4-4A8 8 0 0 0 9 14Z" fill="var(--gold)"/>
             <path d="M27 19A12 12 0 0 1 6 23L2 27V16h11l-4 4a8 8 0 0 0 14-2Z" fill="#d9a555"/>
           </svg>
-          Circular reasoning
+          <span>Circular reasoning</span>
         </h2>
-        <p>The reason given for a claim already assumes that the claim is true.</p>
-        <p class="example">“This rule is necessary because it’s a rule we can’t do without.”</p>
-        <p class="tip"><strong>Spot it</strong> Put the reason in your own words. Does it just repeat the conclusion?</p>
+        <p class="definition"></p>
+        <p class="example"></p>
+        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="false-dilemma" tabindex="-1">
@@ -99,11 +108,11 @@
             <path d="M7 5h17v9H7L2 9.5Z" fill="var(--gold)"/>
             <path d="M8 17h17l5 4.5-5 4.5H8Z" fill="#d9a555"/>
           </svg>
-          False dilemma
+          <span>False dilemma</span>
         </h2>
-        <p>An argument limits you to two choices even though other options exist.</p>
-        <p class="example">“Either we spend a fortune on the wedding or we don’t celebrate at all.”</p>
-        <p class="tip"><strong>Spot it</strong> Try naming a third option, like a small celebration at home.</p>
+        <p class="definition"></p>
+        <p class="example"></p>
+        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="hasty-generalization" tabindex="-1">
@@ -115,11 +124,11 @@
               <circle cx="9" cy="14" r="2.6"/><circle cx="16" cy="10" r="2.6"/>
             </g>
           </svg>
-          Hasty generalization
+          <span>Hasty generalization</span>
         </h2>
-        <p>A broad claim rests on too few examples or a sample that poorly represents the group.</p>
-        <p class="example">“My first two rides on this train were late. This line never runs on time.”</p>
-        <p class="tip"><strong>Spot it</strong> Compare the number and variety of cases with the size of the claim.</p>
+        <p class="definition"></p>
+        <p class="example"></p>
+        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="post-hoc" tabindex="-1">
@@ -129,11 +138,11 @@
             <path d="M16 3a13 13 0 0 1 11 20l-11-7Z" fill="var(--gold)"/>
             <path d="M16 8v8l7 4"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/>
           </svg>
-          Post hoc
+          <span>Post hoc</span>
         </h2>
-        <p>Someone assumes that one event caused another just because it happened first.</p>
-        <p class="example">“I washed my car this morning and it rained this afternoon. Washing my car brought on the rain.”</p>
-        <p class="tip"><strong>Spot it</strong> Look for evidence of a cause beyond the order of events.</p>
+        <p class="definition"></p>
+        <p class="example"></p>
+        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="red-herring" tabindex="-1">
@@ -142,11 +151,11 @@
             <path d="M9 16 2 9v14Zm0 0Q19 1 30 16 19 31 9 16Z" fill="var(--gold)"/>
             <path d="M21 9q-5 7 0 14"/><circle cx="24" cy="15" r="1" fill="currentColor"/>
           </svg>
-          Red herring
+          <span>Red herring</span>
         </h2>
-        <p>A distracting change of subject leaves the original issue unanswered.</p>
-        <p class="example">“You asked when the city will fix the potholes. Let me tell you about our wonderful summer concert series.”</p>
-        <p class="tip"><strong>Spot it</strong> Repeat the original question. Did the speaker actually answer it?</p>
+        <p class="definition"></p>
+        <p class="example"></p>
+        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="slippery-slope" tabindex="-1">
@@ -156,11 +165,11 @@
             <circle cx="13" cy="9" r="6" fill="var(--gold)"/>
             <path d="m22 10 4 3m-6 1 8 6"/>
           </svg>
-          Slippery slope
+          <span>Slippery slope</span>
         </h2>
-        <p>An argument predicts a chain of events ending in disaster without showing why each step must follow.</p>
-        <p class="example">“Let one dog into the café and soon everyone will bring a pet. Then we’ll lose all our customers and go broke.”</p>
-        <p class="tip"><strong>Spot it</strong> Check each link in the chain. Where could things turn out differently?</p>
+        <p class="definition"></p>
+        <p class="example"></p>
+        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="straw-man" tabindex="-1">
@@ -172,28 +181,14 @@
             <path d="M13 13v1m6-1v1m-5 3q2 2 4 0"/>
             <path d="m10 21 6 2 6-2v7l-6-2-6 2Z" fill="var(--gold)"/>
           </svg>
-          Straw man
+          <span>Straw man</span>
         </h2>
-        <p>Someone twists another person’s position into a version that’s easier to attack.</p>
-        <p class="example">“Jo wants one meatless lunch a week. Why should we let Jo ban meat from the cafeteria?”</p>
-        <p class="tip"><strong>Spot it</strong> Compare the original proposal with the one being criticized. What changed?</p>
+        <p class="definition"></p>
+        <p class="example"></p>
+        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
     </div>
-    <a class="back-top" href="#top">Back to top</a>
+    <a class="back-top" href="#top"><span data-text="back">Back to top</span></a>
   </main>
-
-  <script>
-    const jump = document.querySelector(".jump select");
-    for (const entry of document.querySelectorAll(".entries article")) {
-      jump.add(new Option(entry.querySelector("h2").textContent.trim(), entry.id));
-    }
-    jump.addEventListener("change", () => {
-      if (!jump.value) return;
-      const entry = document.getElementById(jump.value);
-      entry.focus({ preventScroll: true });
-      entry.scrollIntoView();
-      jump.selectedIndex = 0;
-    });
-  </script>
 </body>
 </html>
