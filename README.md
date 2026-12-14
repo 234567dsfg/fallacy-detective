@@ -1,5 +1,7 @@
 # Fallacy Detective
 
+[Play Fallacy Detective on GitHub Pages](https://234567dsfg.github.io/fallacy-detective/)
+
 Fallacy Detective is a bilingual browser game for learning to spot logical fallacies in everyday arguments. Students can practice distinguishing similar fallacies, teachers can use the examples for class discussions, and anyone can check the reasoning behind a claim they’ve heard.
 
 ## Run locally
@@ -53,6 +55,7 @@ When you visit Guide or Analyze from a quiz in the same tab, `sessionStorage` le
 | [style.css](style.css) | Shared navy and gold theme, typography, responsive layouts, and animations. |
 | [README.md](README.md) | Setup, features, and instructions for extending the quiz. |
 | [.gitignore](.gitignore) | Excludes local editor settings, macOS metadata, and dependency folders from Git. |
+| [.nojekyll](.nojekyll) | Tells GitHub Pages to serve the static files directly from the repository root. |
 
 ## Add a question
 
