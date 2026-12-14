@@ -2,13 +2,13 @@ const questions = [
   {
     argument: {
       en: "Nina says the new bus lane would cut our commute by ten minutes. Why listen to her about traffic? She can’t even keep a houseplant alive.",
-      zh: "妮娜说，新增的公交专用道能让我们上班少花十分钟。她连一盆绿植都养不活，交通方面的事干吗要听她的？"
+      zh: "妮娜说，新增的公交专用道能让我们上班少花十分钟。她连一盆绿植都养不活，凭什么听她分析交通问题？"
     },
     answer: "Ad hominem",
     easyDistractors: ["Post hoc", "Slippery slope", "Bandwagon"],
     hardDistractors: ["Red herring", "Straw man", "Appeal to authority"],
     explanation: {
-      en: "The speaker attacks Nina’s competence by bringing up her dead plants. Her gardening skills have no bearing on whether the bus lane would save time.",
+      en: "The speaker dismisses Nina’s estimate by mocking her gardening skills. Her gardening skills have no bearing on commute times.",
       zh: "说话人拿妮娜养不活绿植这件事来否定她的判断。她会不会养花，跟公交专用道能否节省时间毫无关系。"
     }
   },
@@ -21,7 +21,7 @@ const questions = [
     easyDistractors: ["Post hoc", "Bandwagon", "Circular reasoning"],
     hardDistractors: ["Red herring", "False dilemma", "Slippery slope"],
     explanation: {
-      en: "The speaker turns a dinner-time request into a permanent ban on phones. That exaggerated version is easier to argue against.",
+      en: "The speaker turns a request about dinner into a permanent ban on phones. That exaggerated version is easier to argue against.",
       zh: "萨姆只建议吃饭时收起手机。说话人把它夸大成永远不许用手机，再去反驳这个更容易攻击的主张。"
     }
   },
@@ -66,8 +66,8 @@ const questions = [
   },
   {
     argument: {
-      en: "I asked two people at the gym what they thought of the new lockers. They both hated them, so everyone who works out here must want the old ones back.",
-      zh: "我问健身房里的两个人喜不喜欢新储物柜。他俩都说讨厌新柜子，看来这里所有人都想换回旧的。"
+      en: "I asked two people at the gym whether they wanted the old lockers back. Both said yes, so every member must want them back.",
+      zh: "我问了健身房里的两个人，想不想换回原来的储物柜。他俩都说想，看来所有会员都想换回去。"
     },
     answer: "Hasty generalization",
     easyDistractors: ["Ad hominem", "False dilemma", "Straw man"],
@@ -79,7 +79,7 @@ const questions = [
   },
   {
     argument: {
-      en: "You can trust the restaurant reviews on this blog. How do I know? Because everything this blogger writes about restaurants is reliable.",
+      en: "You can trust the restaurant reviews on this blog. How do I know? Because the restaurant reviews here are trustworthy.",
       zh: "这个博客上的餐厅点评，你尽管信。你问我怎么知道的？因为这位博主写的餐厅点评都很可靠。"
     },
     answer: "Circular reasoning",
@@ -144,21 +144,21 @@ const questions = [
   },
   {
     argument: {
-      en: "Priya found a way to cut the time we spend packing orders. Have you seen the mess on her desk? There’s no way her idea is worth trying.",
-      zh: "普里娅想到了一个能缩短订单打包时间的办法。你见过她的办公桌有多乱吗？她的主意根本不值得一试。"
+      en: "Priya says a different box size would cut our shipping costs. She has terrible taste in music, so I’m ignoring her estimate.",
+      zh: "普里娅说换个尺寸的纸箱能省运费。她听歌的品味那么差，我才不信她算出来的数。"
     },
     answer: "Ad hominem",
     easyDistractors: ["False dilemma", "Post hoc", "Slippery slope"],
     hardDistractors: ["Red herring", "Appeal to authority", "Hasty generalization"],
     explanation: {
-      en: "The criticism targets Priya’s tidiness. A messy desk tells us little about how fast her packing method would be.",
-      zh: "说话人挑剔的是普里娅的整洁习惯。她的桌子有多乱，说明不了她的打包方法有多快。"
+      en: "The speaker dismisses Priya’s estimate because of her music taste. Comparing shipping rates for the two box sizes would test her claim.",
+      zh: "说话人因为不喜欢普里娅的音乐品味就否定了她的估算。比较两种尺寸纸箱的运费，才能验证她的说法。"
     }
   },
   {
     argument: {
-      en: "The library wants one quiet room for people who need to study. If the staff expect absolute silence everywhere, where are we supposed to hold story time?",
-      zh: "图书馆想给需要学习的人留一间安静的自习室。要是馆员要求整个图书馆都鸦雀无声，我们上哪儿给孩子们讲故事去？"
+      en: "The library wants one quiet room for people who need to study. I oppose the plan. The staff want absolute silence everywhere. Where would we hold story time?",
+      zh: "图书馆想给需要学习的人留一间安静的自习室。我反对，馆员这是要让整个图书馆都鸦雀无声。那我们上哪儿给孩子们讲故事去？"
     },
     answer: "Straw man",
     easyDistractors: ["Appeal to authority", "Circular reasoning", "Bandwagon"],
@@ -170,8 +170,8 @@ const questions = [
   },
   {
     argument: {
-      en: "Our editor asked us to label the photos we create with AI. I think banning digital tools from the school paper would take us back to the Stone Age.",
-      zh: "校报编辑让我们给人工智能生成的照片加上标注。要是校报连数字工具都不许用，那我们岂不是要回到石器时代了？"
+      en: "Our editor asked us to label photos created with AI. I oppose her plan to ban all digital tools from the school paper. How would we even lay out the pages?",
+      zh: "校报编辑让我们给人工智能生成的照片加上标注。我反对她禁止使用一切数字工具的提议。那样我们连版都没法排了。"
     },
     answer: "Straw man",
     easyDistractors: ["Circular reasoning", "Hasty generalization", "Post hoc"],
@@ -204,12 +204,12 @@ const questions = [
     hardDistractors: ["Hasty generalization", "False dilemma", "Post hoc"],
     explanation: {
       en: "The speaker treats a series of uncertain steps as inevitable. A special occasion could easily stay a one-time exception.",
-      zh: "说话人把一连串不确定的推测当成了必然结果。为了看流星雨破一次例，完全可以仅此一次。"
+      zh: "说话人把一连串不确定的推测当成了必然结果。偶尔为看流星雨晚睡一晚，并不意味着以后每天都要熬夜。"
     }
   },
   {
     argument: {
-      en: "We have two choices for the old train station. We can tear it down now or leave it empty forever.",
+      en: "We have only two choices for the old train station. We can tear it down now or leave it empty forever.",
       zh: "这座老火车站只有两种处理办法。要么现在就拆掉，要么就让它永远空着。"
     },
     answer: "False dilemma",
@@ -222,7 +222,7 @@ const questions = [
   },
   {
     argument: {
-      en: "The salesperson told me I could buy the premium camera or settle for blurry vacation photos. I guess I’ll have to pay for the upgrade.",
+      en: "The salesperson said I could either buy the premium camera or settle for blurry vacation photos. I guess I’ll have to pay for the upgrade.",
       zh: "销售员说，我要么买这台高端相机，要么就只能接受旅行照片全都模糊不清。看来我只好加钱升级了。"
     },
     answer: "False dilemma",
@@ -300,15 +300,15 @@ const questions = [
   },
   {
     argument: {
-      en: "Why does the ad call this backpack the most durable one on the market? Because it lasts longer than every other backpack you can buy.",
-      zh: "广告为什么说这款背包是市面上最耐用的？因为它比你能买到的任何其他背包都用得久。"
+      en: "The ad says this backpack is the most durable one on the market. How do we know? Because no other backpack is as durable.",
+      zh: "广告说这款背包是市面上最耐用的。凭什么这么说？因为市面上没有别的背包比它更耐用。"
     },
     answer: "Circular reasoning",
     easyDistractors: ["Straw man", "Slippery slope", "Post hoc"],
     hardDistractors: ["Appeal to authority", "Hasty generalization", "Bandwagon"],
     explanation: {
-      en: "Lasting longer is exactly what the ad means by being more durable. A comparison of wear tests would give shoppers an independent reason to believe it.",
-      zh: "“用得更久”就是广告里“更耐用”的意思。拿出不同背包的磨损测试结果，才算提供了独立证据。"
+      en: "The ad repeats its claim about durability. Comparing how the bags performed in the same wear test would give shoppers independent evidence.",
+      zh: "这条广告只是在重复背包最耐用的说法。比较几款背包在同一项磨损测试中的表现，才能提供独立证据。"
     }
   },
   {
@@ -339,8 +339,8 @@ const questions = [
   },
   {
     argument: {
-      en: "We put up a plastic owl in the orchard on Friday. On Saturday we saw fewer birds, so the owl must have scared them away.",
-      zh: "周五我们在果园里放了一只塑料猫头鹰。周六看到的鸟少了，肯定是那只猫头鹰把鸟吓跑了。"
+      en: "We put up a plastic owl in the orchard on Friday. On Saturday we saw fewer birds. The timing alone proves the owl scared them away.",
+      zh: "周五我们在果园里放了一只塑料猫头鹰。周六看到的鸟少了。光看这两件事的先后顺序，我就能断定是那只猫头鹰把鸟吓跑了。"
     },
     answer: "Post hoc",
     easyDistractors: ["Appeal to authority", "False dilemma", "Bandwagon"],
@@ -385,8 +385,8 @@ const questions = [
     easyDistractors: ["Red herring", "False dilemma", "Straw man"],
     hardDistractors: ["Appeal to authority", "Hasty generalization", "Post hoc"],
     explanation: {
-      en: "The driver uses the brand’s popularity to judge its performance. Sales figures alone tell us nothing about how well the oil protects engines.",
-      zh: "这位司机凭机油的受欢迎程度判断它的性能。销量本身说明不了它保护发动机的效果。"
+      en: "The driver treats popularity as proof of better engine protection. A survey of which oil people use doesn’t measure engine wear.",
+      zh: "这位司机凭机油的受欢迎程度判断它的性能。使用人数无法说明发动机的磨损程度。"
     }
   }
 ];
@@ -400,8 +400,9 @@ const mistakes = document.querySelector("#mistakes");
 const reviewList = document.querySelector("#review-list");
 const progress = document.querySelector("#progress");
 const track = document.querySelector("#track");
+const newRecord = document.querySelector("#new-record");
 const scoreLabel = document.querySelector("#score");
-const argument = document.querySelector("#argument");
+const argumentText = document.querySelector("#argument");
 const options = document.querySelector("#options");
 const feedback = document.querySelector("#feedback");
 const next = document.querySelector("#next");
@@ -413,7 +414,7 @@ const seconds = document.querySelector("#seconds");
 const timeFill = document.querySelector("#time-fill");
 
 const roundSize = 10;
-const timeLimit = 20000;
+const timeLimit = 20_000;
 const timedOut = -1;
 let timerId;
 let deadline;
@@ -425,6 +426,7 @@ let score = 0;
 let selectedAnswer = null;
 let audio;
 
+const confusionKey = "fallacy-detective:confusions";
 const scoresKey = "fallacy-detective:best-scores";
 const scoreNote = document.querySelector("#score-note");
 let resetNotice = "";
@@ -457,11 +459,21 @@ function showStartBest() {
   scoreNote.textContent = storageAvailable ? "" : t("tempScores");
 }
 
-function recordScore(savedGame) {
+function displayRecord(best, isRecord) {
+  document.querySelector("#final-best").textContent = best + " / " + roundSize;
+  newRecord.hidden = !isRecord;
+}
+
+function refreshRecord(wasRecord = !newRecord.hidden) {
+  const best = getBestScore(scoreMode(difficulty));
+  displayRecord(best, wasRecord && score === best && best > 0);
+}
+
+function recordScore() {
   const mode = scoreMode(difficulty);
   const previous = getBestScore(mode);
   const improved = score > previous;
-  if (improved && !savedGame) {
+  if (improved) {
     bestScores[mode] = score;
     if (storageAvailable) {
       try {
@@ -471,8 +483,7 @@ function recordScore(savedGame) {
       }
     }
   }
-  document.querySelector("#final-best").textContent = Math.max(previous, score) + " / " + roundSize;
-  document.querySelector("#new-record").hidden = !(savedGame?.newRecord ?? improved);
+  displayRecord(Math.max(previous, score), improved);
 }
 
 intro.addEventListener("change", showStartBest);
@@ -493,9 +504,15 @@ document.querySelector("#confirm-reset").addEventListener("click", () => {
 });
 
 window.addEventListener("storage", event => {
-  if (event.key === scoresKey || event.key === null) showStartBest();
+  if (event.key === scoresKey || event.key === null) {
+    if (!results.hidden) refreshRecord();
+    else if (!cover.hidden) showStartBest();
+  }
+  if (!roundReview.hidden && (event.key === confusionKey || event.key === null)) {
+    loadConfusions();
+    showReviewList();
+  }
 });
-showStartBest();
 
 function renderGameText() {
   document.querySelector("#count").textContent = t("count", { n: roundSize });
@@ -534,6 +551,7 @@ function shuffled(items) {
 
 function startGame() {
   roundReview.hidden = true;
+  results.hidden = true;
   difficulty = document.querySelector('input[name="difficulty"]:checked').value;
   round = shuffled(questions).slice(0, roundSize).map(question => {
     const distractors = difficulty === "Hard" ? question.hardDistractors : question.easyDistractors;
@@ -560,8 +578,13 @@ function drawTimer() {
   timer.classList.toggle("urgent", timeLeft <= 5000);
 }
 
+function remainingTime() {
+  return Math.max(0, Math.min(timeLimit, deadline - Date.now()));
+}
+
 function tick() {
-  timeLeft = Math.max(0, deadline - Date.now());
+  if (quiz.hidden || selectedAnswer !== null || !timed.checked) return;
+  timeLeft = remainingTime();
   if (timeLeft === 0) {
     checkAnswer(timedOut);
     return;
@@ -572,8 +595,24 @@ function tick() {
 
 function renderQuestionText(question) {
   progress.textContent = t("progress", { n: current + 1, size: round.length });
-  argument.textContent = question.argument[language];
+  argumentText.textContent = question.argument[language];
   updateScore();
+}
+
+function renderOptions(choices) {
+  options.replaceChildren();
+
+  choices.forEach((choice, index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.ariaKeyShortcuts = "ABCD"[index];
+    const letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = "ABCD"[index];
+    button.append(letter, fallacyName(choice));
+    button.addEventListener("click", () => checkAnswer(index));
+    options.append(button);
+  });
 }
 
 function showQuestion(savedGame) {
@@ -586,24 +625,14 @@ function showQuestion(savedGame) {
   for (let i = 0; i < track.children.length; i++) {
     track.children[i].classList.toggle("filled", i <= current);
   }
-  options.replaceChildren();
+  renderOptions(question.options);
   feedback.replaceChildren();
   next.hidden = true;
-
-  question.options.forEach((choice, index) => {
-    const button = document.createElement("button");
-    button.className = "answer";
-    const letter = document.createElement("span");
-    letter.className = "letter";
-    letter.textContent = "ABCD"[index];
-    button.append(letter, fallacyName(choice));
-    button.addEventListener("click", () => checkAnswer(index));
-    options.append(button);
-  });
-
   window.scrollTo(0, 0);
   progress.focus({ preventScroll: true });
   timer.hidden = !timed.checked;
+  deadline = null;
+  timeLeft = timeLimit;
   if (savedGame?.selectedAnswer != null) {
     timeLeft = savedGame.timeLeft;
     checkAnswer(savedGame.selectedAnswer, true);
@@ -614,10 +643,10 @@ function showQuestion(savedGame) {
 }
 
 function checkAnswer(selected, restoring = false) {
-  if (selectedAnswer !== null) return;
+  if (quiz.hidden || selectedAnswer !== null) return;
   clearTimeout(timerId);
   if (timed.checked) {
-    if (!restoring) timeLeft = Math.max(0, deadline - Date.now());
+    if (!restoring) timeLeft = remainingTime();
     if (timeLeft === 0) selected = timedOut;
     drawTimer();
   }
@@ -629,36 +658,42 @@ function checkAnswer(selected, restoring = false) {
   if (isRight && !restoring) score++;
   updateScore();
 
-  for (const button of options.children) button.disabled = true;
-  if (!restoring && selected !== timedOut) options.children[selected].classList.add("chosen");
-  options.children[correct].classList.add("right");
-  options.children[correct].firstChild.textContent = "✓";
-  if (!isRight && selected !== timedOut) {
-    options.children[selected].classList.add("wrong");
-    options.children[selected].firstChild.textContent = "✕";
-  }
-
+  markAnswers(selected, correct, restoring);
   renderFeedback(question);
   next.hidden = false;
+  if (!instructions.open) focusNext();
+  if (!restoring) playSound(isRight ? [523, 659, 784] : [330, 247]);
+}
+
+function focusNext() {
   next.focus({ preventScroll: true });
   if (next.getBoundingClientRect().bottom > window.innerHeight - 18) {
     next.scrollIntoView({ block: "end" });
   }
-  if (!restoring) playSound(isRight ? [523, 659, 784] : [330, 247]);
+}
+
+function markAnswers(selected, correct, restoring) {
+  for (const button of options.children) button.disabled = true;
+  if (!restoring && selected !== timedOut) options.children[selected].classList.add("chosen");
+  options.children[correct].classList.add("right");
+  options.children[correct].firstChild.textContent = "✓";
+  if (selected !== correct && selected !== timedOut) {
+    options.children[selected].classList.add("wrong");
+    options.children[selected].firstChild.textContent = "✕";
+  }
 }
 
 function renderFeedback(question) {
   const isRight = question.choice === question.answer;
   const result = t(question.choice === null ? "timeout" : isRight ? "correct" : "incorrect");
-  const answer = fallacyName(question.answer).toLowerCase();
+  const answer = fallacyName(question.answer);
   const verdict = textElement("strong", t("verdict", { result, answer }));
   feedback.className = isRight ? "right" : "wrong";
   feedback.replaceChildren();
   feedback.append(verdict, question.explanation[language]);
 }
 
-const confusionKey = "fallacy-detective:confusions";
-const fallacies = [...new Set(questions.map(question => question.answer))];
+const fallacies = Object.keys(chineseNames);
 let confusions = {};
 let canSaveConfusions = true;
 
@@ -697,13 +732,6 @@ function recordConfusions(missed) {
   }
 }
 
-function textElement(tag, text, className = "") {
-  const element = document.createElement(tag);
-  element.className = className;
-  element.textContent = text;
-  return element;
-}
-
 function showMistakes(missed) {
   mistakes.replaceChildren();
   document.querySelector("#round-summary").textContent = missed.length
@@ -729,22 +757,24 @@ function showMistakes(missed) {
   }
 }
 
-function showReviewList() {
+function rankedConfusions() {
   const ranked = Object.entries(confusions).map(([answer, counts]) => ({
     answer,
     total: Object.values(counts).reduce((sum, count) => sum + count, 0),
     choices: Object.entries(counts).sort((a, b) => b[1] - a[1])
   }));
-  ranked.sort((a, b) => b.total - a.total || a.answer.localeCompare(b.answer));
+  return ranked.sort((a, b) => b.total - a.total || a.answer.localeCompare(b.answer));
+}
 
+function showReviewList() {
+  const ranked = rankedConfusions();
   reviewList.replaceChildren();
   document.querySelector("#review-summary").textContent = t(ranked.length ? "history" : "emptyHistory");
   document.querySelector("#review-note").textContent = canSaveConfusions
     ? "" : t("tempHistory");
   for (const { answer, total, choices } of ranked) {
     const item = document.createElement("li");
-    const link = textElement("a", fallacyName(answer));
-    link.href = "guide.html#" + guideId(answer);
+    const link = guideLink(answer);
     const choicesText = choices.map(([choice, count]) => fallacyName(choice) + " ×" + count).join(t("separator"));
     item.append(
       link,
@@ -777,7 +807,8 @@ function finishGame(savedGame) {
   cover.hidden = false;
   results.hidden = false;
   document.querySelector("#final-score").textContent = score + " / " + round.length;
-  recordScore(savedGame);
+  if (savedGame) refreshRecord(savedGame.newRecord);
+  else recordScore();
   loadConfusions();
   if (!savedGame) recordConfusions(missedQuestions());
   renderResults();
@@ -789,7 +820,12 @@ function finishGame(savedGame) {
 
 function playSound(notes) {
   if (sound.ariaPressed === "false" || !window.AudioContext) return;
-  audio ??= new AudioContext();
+  try {
+    audio ??= new AudioContext();
+  } catch {
+    setSound(false);
+    return;
+  }
   notes.forEach((frequency, i) => {
     const start = audio.currentTime + i * 0.09;
     const tone = audio.createOscillator();
@@ -814,6 +850,9 @@ document.querySelector("#change-difficulty").addEventListener("click", () => {
   document.querySelector('input[name="difficulty"]:checked').focus();
 });
 document.querySelector("#help").addEventListener("click", () => instructions.showModal());
+instructions.addEventListener("close", () => {
+  if (!quiz.hidden && selectedAnswer !== null) focusNext();
+});
 
 function setSound(enabled) {
   sound.ariaPressed = String(enabled);
@@ -827,13 +866,14 @@ sound.addEventListener("click", () => {
 });
 
 next.addEventListener("click", () => {
+  if (quiz.hidden || selectedAnswer === null) return;
   current++;
   if (current === round.length) finishGame();
   else showQuestion();
 });
 
 document.addEventListener("keydown", event => {
-  if (instructions.open || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (instructions.open || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
   if (event.key === "Enter" && event.repeat) event.preventDefault();
   if (quiz.hidden || selectedAnswer !== null || event.repeat) return;
   const index = ["a", "b", "c", "d"].indexOf(event.key.toLowerCase());
@@ -847,20 +887,19 @@ function saveForNavigation(event) {
   if (!event.target.closest('a[href^="guide.html"], a[href="analyze.html"]') || event.ctrlKey || event.metaKey) return;
   const game = {
     round, current, score, difficulty, selectedAnswer, soundOn: sound.ariaPressed === "true",
-    timed: timed.checked, deadline, timeLeft, newRecord: !document.querySelector("#new-record").hidden
+    timed: timed.checked, deadline, timeLeft, newRecord: !newRecord.hidden
   };
   try {
     sessionStorage.setItem(savedGameKey, JSON.stringify(game));
   } catch {
-    // The guide is still available if the browser blocks storage.
+    // Navigation still works when the browser blocks session storage.
   }
 }
 
 document.querySelector(".page-nav").addEventListener("click", saveForNavigation);
 reviewList.addEventListener("click", saveForNavigation);
 
-window.addEventListener("pageshow", () => {
-  showStartBest();
+function readSavedRound() {
   let game;
   try {
     game = JSON.parse(sessionStorage.getItem(savedGameKey));
@@ -868,22 +907,50 @@ window.addEventListener("pageshow", () => {
   } catch {
     return;
   }
-  if (!game?.round?.length || (!game.round[game.current] && game.current !== game.round.length)) return;
-  difficulty = game.difficulty === "Hard" ? "Hard" : "Easy";
+  if (!Array.isArray(game?.round) || game.round.length !== roundSize) return;
+  if (!Number.isInteger(game.current) || game.current < 0 || game.current > roundSize) return;
+  if (!Number.isInteger(game.score) || game.score < 0 || game.score > roundSize) return;
+  if (!["Easy", "Hard"].includes(game.difficulty)) return;
+  if (![null, timedOut, 0, 1, 2, 3].includes(game.selectedAnswer)) return;
+  if (game.timed) {
+    if (game.selectedAnswer === null && !Number.isFinite(game.deadline)) return;
+    if (game.selectedAnswer !== null && !Number.isFinite(game.timeLeft)) return;
+  }
+  if (!game.round.every(validQuestion)) return;
+  const earned = game.round.filter(question => question.choice === question.answer).length;
+  if (earned !== game.score) return;
+  return game;
+}
+
+function validQuestion(question) {
+  if (!Array.isArray(question?.options) || question.options.length !== 4) return false;
+  if (new Set(question.options).size !== 4) return false;
+  if (question.choice != null && !question.options.includes(question.choice)) return false;
+  if (!question.options.includes(question.answer) || !question.options.every(name => fallacies.includes(name))) return false;
+  return ["en", "zh"].every(lang =>
+    typeof question.argument?.[lang] === "string" && typeof question.explanation?.[lang] === "string"
+  );
+}
+
+function restoreRound() {
+  const game = readSavedRound();
+  if (!game) {
+    if (!results.hidden) refreshRecord();
+    else showStartBest();
+    return;
+  }
+  difficulty = game.difficulty;
   document.querySelector('input[name="difficulty"][value="' + difficulty + '"]').checked = true;
-  round = game.round.map(question => {
-    if (typeof question.argument !== "string") return question;
-    const original = questions.find(item => item.argument.en === question.argument);
-    return {
-      ...question,
-      argument: original?.argument ?? { en: question.argument, zh: question.argument },
-      explanation: original?.explanation ?? { en: question.explanation, zh: question.explanation }
-    };
-  });
+  round = game.round;
   current = game.current;
   score = game.score;
   timed.checked = Boolean(game.timed);
   setSound(game.soundOn);
   if (current === round.length) finishGame(game);
   else showQuestion(game);
+}
+
+restoreRound();
+window.addEventListener("pageshow", event => {
+  if (event.persisted) restoreRound();
 });

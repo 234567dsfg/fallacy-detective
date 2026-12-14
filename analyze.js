@@ -122,6 +122,15 @@ const rules = [
   }
 ];
 
+function matchedPassage(text, match) {
+  const end = match.index + match[0].length;
+  const before = text.slice(Math.max(0, match.index - 45), match.index);
+  const after = text.slice(end, end + 65);
+  const prefix = before.split(/[.!?。！？]/).pop().trimStart();
+  const suffix = after.match(/^[^.!?。！？]*[.!?。！？]?/)[0];
+  return prefix + text.slice(match.index, end) + suffix;
+}
+
 function findHints(value) {
   const original = value.replace(/\s+/g, " ").trim();
   const text = original.replace(/[’‘]/g, "'");
@@ -130,12 +139,7 @@ function findHints(value) {
     for (const pattern of rule.patterns) {
       const match = pattern.exec(text);
       if (match) {
-        const end = match.index + match[0].length;
-        const before = original.slice(Math.max(0, match.index - 45), match.index);
-        const after = original.slice(end, end + 65);
-        const prefix = before.split(/[.!?。！？]/).pop().trimStart();
-        const suffix = after.match(/^[^.!?。！？]*[.!?。！？]?/)[0];
-        const phrase = prefix + original.slice(match.index, end) + suffix;
+        const phrase = matchedPassage(original, match);
         matches.push({ rule, phrase, index: match.index });
         break;
       }
@@ -150,46 +154,42 @@ const error = document.querySelector("#input-error");
 const hints = document.querySelector("#hints");
 const samples = document.querySelectorAll(".samples button");
 let selectedExample = null;
-let checked = false;
+let hasChecked = false;
 
 function resetHints() {
-  checked = false;
+  hasChecked = false;
   error.textContent = "";
   input.removeAttribute("aria-invalid");
   hints.replaceChildren();
 }
 
+function hintCard({ rule, phrase }) {
+  const item = document.createElement("article");
+  const name = fallacyName(rule.name);
+  const link = guideLink(rule.name, t("readGuide") + " →");
+  link.setAttribute("aria-label", t("readGuide") + " · " + name);
+  item.append(
+    textElement("h3", name),
+    textElement("q", phrase),
+    textElement("p", rule[language]),
+    link
+  );
+  return item;
+}
+
 function renderHints() {
   resetHints();
-  checked = true;
+  hasChecked = true;
   if (!input.value.trim()) {
     input.setAttribute("aria-invalid", "true");
     error.textContent = t("emptyArgument");
     return;
   }
   const matches = findHints(input.value);
-  const heading = document.createElement("h2");
-  heading.textContent = t(matches.length ? "possibleMatches" : "noMatch");
-  hints.append(heading);
-  if (!matches.length) {
-    const tip = document.createElement("p");
-    tip.textContent = t("noMatchTip");
-    hints.append(tip);
-  }
-  for (const { rule, phrase } of matches) {
-    const item = document.createElement("article");
-    const title = document.createElement("h3");
-    const cue = document.createElement("q");
-    const reason = document.createElement("p");
-    const link = document.createElement("a");
-    title.textContent = fallacyName(rule.name);
-    cue.textContent = phrase;
-    reason.textContent = rule[language];
-    link.href = "guide.html#" + guideId(rule.name);
-    link.textContent = t("readGuide") + " →";
-    link.setAttribute("aria-label", t("readGuide") + " · " + title.textContent);
-    item.append(title, cue, reason, link);
-    hints.append(item);
+  if (matches.length) {
+    hints.append(textElement("h2", t("possibleMatches")), ...matches.map(hintCard));
+  } else {
+    hints.append(textElement("h2", t("noMatch")), textElement("p", t("noMatchTip")));
   }
 }
 
@@ -199,7 +199,7 @@ function translateAnalyzer() {
     button.querySelector("span").textContent = examples[i][language];
   });
   if (selectedExample) input.value = selectedExample[language];
-  if (checked) renderHints();
+  if (hasChecked) renderHints();
 }
 
 samples.forEach((button, i) => {
@@ -210,13 +210,15 @@ samples.forEach((button, i) => {
     input.focus();
   });
 });
-input.addEventListener("input", () => {
+
+function clearAnalysis() {
   selectedExample = null;
-  resetHints();
-});
+  if (hasChecked) resetHints();
+}
+
+input.addEventListener("input", clearAnalysis);
 checker.addEventListener("reset", () => {
-  selectedExample = null;
-  resetHints();
+  clearAnalysis();
   input.focus();
 });
 checker.addEventListener("submit", event => {

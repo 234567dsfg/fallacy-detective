@@ -8,7 +8,7 @@ const messages = {
   analyze: { en: "Analyze", zh: "分析" },
   analyzePrefix: { en: "Analyze an", zh: "分析" },
   analyzeSubject: { en: "argument", zh: "论证" },
-  hintNote: { en: "This tool gives rough hints based on wording alone. It can’t determine whether an argument is sound.", zh: "本工具只在浏览器中匹配关键词和句式。结果仅供参考，可能漏判或误判，不能作为定论。" },
+  hintNote: { en: "Keyword matches offer rough hints. They can’t tell you whether the reasoning is sound.", zh: "本工具只在浏览器中匹配关键词和句式。结果仅供参考，可能漏判或误判，不能作为定论。" },
   yourArgument: { en: "Your argument", zh: "你的论证" },
   inputPrompt: { en: "Type or paste an argument in English or Chinese…", zh: "在这里输入或粘贴一段中文或英文论证……" },
   check: { en: "Check", zh: "检查" },
@@ -46,15 +46,15 @@ const messages = {
   results: { en: "Your results", zh: "本轮答题回顾" },
   review: { en: "Fallacies to review", zh: "易混淆的谬误" },
   resetTitle: { en: "Reset high scores?", zh: "要重置最高分吗？" },
-  resetDescription: { en: "This clears your best scores for all four modes in this browser. You can’t undo this.", zh: "这将清除本浏览器中全部四种模式的最高分，且无法撤销。" },
+  resetDescription: { en: "This clears the best scores for all four modes in this browser. Your review history stays intact.", zh: "这会清除本浏览器中四种模式的最高分。错题统计会保留。" },
   cancel: { en: "Cancel", zh: "取消" },
-  confirmReset: { en: "Reset all scores", zh: "确认重置" },
+  confirmReset: { en: "Reset high scores", zh: "确认重置" },
   close: { en: "Close", zh: "关闭" },
   helpIntro: { en: "A logical fallacy is a mistake in reasoning. Each round draws {size} random arguments from a set of {total}.", zh: "逻辑谬误是推理过程中出现的错误。每轮从 {total} 道题中随机抽取 {size} 道。" },
   helpLevel: { en: "Choose Easy for distinct choices or Hard for fallacies that are easy to mix up.", zh: "简单模式下，选项之间的区别较明显。困难模式下，选项中会出现容易混淆的谬误。" },
   helpChoose: { en: "Read the argument and pick one of the four fallacies.", zh: "读完题目，从四个选项中选出对应的谬误。" },
   helpPoints: { en: "Check the explanation. You earn one point for each correct answer.", zh: "每答对一题得一分。作答后可以查看解析。" },
-  helpTimer: { en: "In Timed mode, you have 20 seconds per question. If time runs out, you get no point and can still read the explanation.", zh: "开启计时模式后，每题限时 20 秒。超时不得分，仍可查看解析。" },
+  helpTimer: { en: "In Timed mode, you have 20 seconds per question. If time runs out, you earn no points but can still read the explanation.", zh: "开启计时模式后，每题限时 20 秒。超时不得分，仍可查看解析。" },
   helpNext: { en: "Select Next when you’re ready to continue.", zh: "准备好后，点击“下一步”继续。" },
   shortcutBefore: { en: "Use", zh: "按" },
   shortcutBetween: { en: "to answer and", zh: "作答，按" },
@@ -74,7 +74,7 @@ const messages = {
   timeout: { en: "Time’s up!", zh: "时间到！" },
   correct: { en: "Correct!", zh: "答对了！" },
   incorrect: { en: "Not quite.", zh: "答错了。" },
-  verdict: { en: "{result} The answer is {answer}.", zh: "{result}正确答案是“{answer}”。" },
+  verdict: { en: "{result} The correct answer is {answer}.", zh: "{result}正确答案是“{answer}”。" },
   oneMissed: { en: "1 question to revisit this round.", zh: "本轮有 1 道错题。" },
   missed: { en: "{n} questions to revisit this round.", zh: "本轮有 {n} 道错题。" },
   allRight: { en: "You got every question right this round.", zh: "本轮全部答对了！" },
@@ -88,7 +88,7 @@ const messages = {
   separator: { en: ", ", zh: "、" },
   oneMiss: { en: "1 miss", zh: "答错 1 次" },
   misses: { en: "{n} misses", zh: "答错 {n} 次" },
-  chosen: { en: "You chose {choices}", zh: "你曾误选{choices}" },
+  chosen: { en: "You chose {choices}", zh: "你曾误选 {choices}" },
   timedLevel: { en: "{level} · Timed", zh: "{level} · 计时" },
   level: { en: "{level} mode", zh: "{level}模式" },
   perfect: { en: "Perfect detective work! You caught every fallacy.", zh: "满分！每个谬误都没逃过你的眼睛。" },
@@ -126,6 +126,19 @@ function guideId(name) {
   return name.toLowerCase().replaceAll(" ", "-");
 }
 
+function textElement(tag, text, className = "") {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  return element;
+}
+
+function guideLink(name, label = fallacyName(name)) {
+  const link = textElement("a", label);
+  link.href = "guide.html#" + guideId(name);
+  return link;
+}
+
 function applyLanguage(value) {
   language = value === "zh" ? "zh" : "en";
   document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
@@ -138,7 +151,7 @@ function applyLanguage(value) {
   for (const button of languageButtons) {
     button.setAttribute("aria-pressed", String(button.dataset.lang === language));
   }
-  const page = document.querySelector(".guide") ? "guideTitle" : document.querySelector(".analyzer") ? "analyze" : null;
+  const page = document.querySelector("main")?.dataset?.title;
   document.title = page ? t(page) + " | " + t("title") : t("title");
   window.dispatchEvent(new Event("localechange"));
 }
@@ -155,6 +168,9 @@ for (const button of languageButtons) {
   button.addEventListener("click", () => {
     if (language === button.dataset.lang) return;
     applyLanguage(button.dataset.lang);
+    if (button.offsetWidth === 0) {
+      document.querySelector('[data-lang][aria-pressed="false"]').focus();
+    }
     try {
       localStorage.setItem(languageKey, language);
     } catch {
@@ -164,9 +180,11 @@ for (const button of languageButtons) {
 }
 
 window.addEventListener("pageshow", event => {
-  if (event.persisted && savedLanguage() !== language) applyLanguage(savedLanguage());
+  if (!event.persisted) return;
+  const saved = savedLanguage();
+  if (saved !== language) applyLanguage(saved);
 });
 window.addEventListener("storage", event => {
-  if (event.key === languageKey) applyLanguage(event.newValue);
+  if (event.key === languageKey || event.key === null) applyLanguage(event.newValue);
 });
 applyLanguage(savedLanguage());

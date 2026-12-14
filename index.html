@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#091525">
   <title>Fallacy Detective</title>
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap">
   <script src="language.js" defer></script>
   <script src="script.js" defer></script>
 </head>
@@ -23,9 +24,9 @@
       <span data-text="title">Fallacy Detective</span>
     </div>
     <nav class="page-nav" aria-label="Main" data-label="navigation">
-      <a href="index.html" aria-current="page"><span data-text="play">Play</span></a>
-      <a href="guide.html"><span data-text="guide">Guide</span></a>
-      <a href="analyze.html"><span data-text="analyze">Analyze</span></a>
+      <a href="index.html" aria-current="page" data-text="play">Play</a>
+      <a href="guide.html" data-text="guide">Guide</a>
+      <a href="analyze.html" data-text="analyze">Analyze</a>
     </nav>
     <div class="tools">
       <div class="languages" role="group" aria-label="Language" data-label="language">
@@ -107,7 +108,7 @@
       </div>
 
       <div class="intro" id="results" hidden>
-        <h1 tabindex="-1" id="result-title" data-text="caseClosed">Case closed!</h1>
+        <h1 tabindex="-1" id="result-title" aria-describedby="final-score message" data-text="caseClosed">Case closed!</h1>
         <p class="final-score"><span data-text="final">Final score</span> <span id="final-difficulty"></span><strong id="final-score"></strong></p>
         <div class="records" role="status">
           <p class="best-score">
@@ -303,7 +304,7 @@
 
     <section id="quiz" aria-label="Quiz" data-label="quiz" hidden>
       <div class="status">
-        <h2 id="progress" tabindex="-1"></h2>
+        <h1 id="progress" tabindex="-1" aria-describedby="argument score"></h1>
         <div class="score">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2 3.2 6.6 7.1 1-5.1 5 1.2 7.1-6.4-3.4-6.4 3.4 1.2-7.1-5.1-5 7.1-1Z"/></svg>
           <span id="score"></span>
@@ -319,10 +320,10 @@
         <span id="seconds"></span>
         <div class="time-track" aria-hidden="true"><div id="time-fill"></div></div>
       </div>
-      <h3 id="prompt" data-text="prompt">Which fallacy is this?</h3>
+      <h2 id="prompt" data-text="prompt">Which fallacy is this?</h2>
       <div id="options" role="group" aria-labelledby="prompt"></div>
       <div id="feedback" role="status" aria-atomic="true"></div>
-      <button class="primary" id="next" hidden data-text="next">Next</button>
+      <button class="primary" id="next" aria-describedby="feedback" hidden data-text="next">Next</button>
     </section>
 
     <div id="round-review" hidden>
@@ -346,7 +347,7 @@
     <p id="reset-description" data-text="resetDescription">This clears your best scores for all four modes in this browser. You can’t undo this.</p>
     <form method="dialog" class="actions">
       <button autofocus data-text="cancel">Cancel</button>
-      <button id="confirm-reset" data-text="confirmReset">Reset all scores</button>
+      <button id="confirm-reset" data-text="confirmReset">Reset high scores</button>
     </form>
   </dialog>
 

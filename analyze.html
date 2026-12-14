@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#091525">
   <title>Analyze | Fallacy Detective</title>
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap">
   <script src="language.js" defer></script>
   <script src="analyze.js" defer></script>
 </head>
@@ -23,9 +24,9 @@
       <span data-text="title">Fallacy Detective</span>
     </div>
     <nav class="page-nav" aria-label="Main" data-label="navigation">
-      <a href="index.html"><span data-text="play">Play</span></a>
-      <a href="guide.html"><span data-text="guide">Guide</span></a>
-      <a href="analyze.html" aria-current="page"><span data-text="analyze">Analyze</span></a>
+      <a href="index.html" data-text="play">Play</a>
+      <a href="guide.html" data-text="guide">Guide</a>
+      <a href="analyze.html" aria-current="page" data-text="analyze">Analyze</a>
     </nav>
     <div class="tools">
       <div class="languages" role="group" aria-label="Language" data-label="language">
@@ -36,7 +37,7 @@
     </div>
   </header>
 
-  <main class="analyzer">
+  <main data-title="analyze" class="analyzer">
     <div class="analyze-heading">
       <h1><span data-text="analyzePrefix">Analyze an</span> <span data-text="analyzeSubject">argument</span></h1>
       <p id="hint-note" data-text="hintNote"></p>
@@ -44,7 +45,7 @@
 
     <form id="checker">
       <label for="argument-input" data-text="yourArgument">Your argument</label>
-      <textarea id="argument-input" rows="6" aria-describedby="hint-note input-error" spellcheck="false"></textarea>
+      <textarea id="argument-input" rows="6" aria-required="true" aria-describedby="hint-note input-error" spellcheck="false"></textarea>
       <p id="input-error" role="alert"></p>
       <div class="actions">
         <button class="primary" type="submit">
@@ -57,7 +58,7 @@
       </div>
     </form>
 
-    <section id="hints" aria-live="polite" aria-atomic="true"></section>
+    <div id="hints" role="status" aria-atomic="true"></div>
 
     <section class="samples" aria-labelledby="examples-heading">
       <h2 id="examples-heading" data-text="tryExample">Try an example</h2>

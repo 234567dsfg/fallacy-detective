@@ -25,13 +25,13 @@ On Windows, you can use `py -3` in place of `python3`. Open [Fallacy Detective](
 
 ## Features
 
-- **Play** draws 10 distinct arguments from a bank of 30 and shuffles the four answers for each question. Pick an answer or press **A–D**. The game shows the correct answer, explains the reasoning, and updates your score. Each correct answer earns one point. Select **Next** or press **Enter** to continue.
+- **Play** draws 10 distinct arguments from a bank of 30 and shuffles the four answers for each question. Pick an answer or press **A–D**. The game shows the correct answer, explains the reasoning, and updates your score. Each correct answer earns one point. Select **Next** or press **Enter** when it has focus to continue.
 - **Easy and Hard** use the same question bank. Easy offers three clearly different alternatives. Hard includes fallacies that are easy to confuse with the correct answer.
 - **Timed mode** works with either difficulty. Each question gets 20 seconds. The countdown bar turns red for the last five seconds and stops when you answer. A timeout earns zero points and still reveals the explanation. Leave the timer off to play at your own pace.
-- **High scores** are saved separately for all four combinations of difficulty and timer setting. The start and end screens show your best score. A new record triggers a message. **Reset high scores** asks for confirmation and clears all four records while keeping your review history.
+- **High scores** are saved separately for all four combinations of difficulty and timer setting. The start and end screens reflect high score changes from other tabs in the same browser. A new record triggers a message. **Reset high scores** asks for confirmation and clears all four records while keeping your review history.
 - **Results review** shows your score, mode, and a performance message. For every missed question, compare your choice or timeout with the correct answer and explanation. **Fallacies to review** ranks recurring mistakes across completed games and links to the Guide. Timeouts don’t count toward that ranking.
 - **Fallacy Guide** gives each fallacy a definition, an example, and a tip for spotting it. Use **Jump to** to find a specific entry.
-- **Analyze** lets you type or paste an argument or choose one of three examples. Select **Check** to see matching passages, possible fallacies, short reasons, and Guide links. The browser checks English and Chinese keywords and patterns locally without AI or external analysis services. **Treat the results as rough hints.** A match can miss context, and finding no match doesn’t prove the reasoning is sound.
+- **Analyze** lets you type or paste an argument or choose one of three examples. Select **Check** to see matching passages, possible fallacies, short reasons, and Guide links. The browser checks English and Chinese keywords and patterns locally without AI or external analysis services. **Treat the results as rough hints.** A rule can miss context, and finding no match doesn’t prove the reasoning is sound.
 - **English / 中文** switches the interface, questions, answers, explanations, Guide, and Analyze results between English and Simplified Chinese. Switching languages preserves your current question, answer order, score, and timer.
 - **Mobile and keyboard support** includes a compact navigation bar, stacked answers on small screens, keyboard shortcuts, optional sound effects, and support for reduced motion.
 
@@ -99,7 +99,7 @@ Open [script.js](script.js) and find `const questions = [` at the top. Paste a n
 
 ## Technologies
 
-The site uses plain HTML, CSS, and JavaScript. CSS Grid, Flexbox, media queries, inline SVG, and Google Fonts provide the layout and artwork. JavaScript uses the DOM for interaction, regular expressions for Analyze, the Web Storage API for browser data, and the Web Audio API for sound effects.
+The site uses plain HTML, CSS, and JavaScript. CSS Grid, Flexbox, media queries, inline SVG, and Google Fonts provide the layout, illustrations, and typography. The site displays text in system fonts while the web fonts load. JavaScript uses the DOM for interaction, regular expressions for Analyze, the Web Storage API for browser data, and the Web Audio API for sound effects.
 
 ## Development
 

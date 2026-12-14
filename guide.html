@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#091525">
   <title>Fallacy Guide | Fallacy Detective</title>
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap">
   <script src="language.js" defer></script>
   <script src="guide.js" defer></script>
 </head>
-<body id="top">
+<body id="top" tabindex="-1">
   <header class="toolbar">
     <div class="brand">
       <svg viewBox="0 0 36 36" class="icon" aria-hidden="true">
@@ -23,9 +24,9 @@
       <span data-text="title">Fallacy Detective</span>
     </div>
     <nav class="page-nav" aria-label="Main" data-label="navigation">
-      <a href="index.html"><span data-text="play">Play</span></a>
-      <a href="guide.html" aria-current="page"><span data-text="guide">Guide</span></a>
-      <a href="analyze.html"><span data-text="analyze">Analyze</span></a>
+      <a href="index.html" data-text="play">Play</a>
+      <a href="guide.html" aria-current="page" data-text="guide">Guide</a>
+      <a href="analyze.html" data-text="analyze">Analyze</a>
     </nav>
     <div class="tools">
       <div class="languages" role="group" aria-label="Language" data-label="language">
@@ -41,7 +42,7 @@
     </div>
   </header>
 
-  <main class="guide">
+  <main data-title="guideTitle" class="guide">
     <h1><span data-text="first">Fallacy</span> <span data-text="guide">Guide</span></h1>
 
     <div class="entries">
@@ -54,9 +55,6 @@
           </svg>
           <span>Ad hominem</span>
         </h2>
-        <p class="definition"></p>
-        <p class="example"></p>
-        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="appeal-to-authority" tabindex="-1">
@@ -68,9 +66,6 @@
           </svg>
           <span>Appeal to authority</span>
         </h2>
-        <p class="definition"></p>
-        <p class="example"></p>
-        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="bandwagon" tabindex="-1">
@@ -84,9 +79,6 @@
           </svg>
           <span>Bandwagon</span>
         </h2>
-        <p class="definition"></p>
-        <p class="example"></p>
-        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="circular-reasoning" tabindex="-1">
@@ -97,9 +89,6 @@
           </svg>
           <span>Circular reasoning</span>
         </h2>
-        <p class="definition"></p>
-        <p class="example"></p>
-        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="false-dilemma" tabindex="-1">
@@ -111,9 +100,6 @@
           </svg>
           <span>False dilemma</span>
         </h2>
-        <p class="definition"></p>
-        <p class="example"></p>
-        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="hasty-generalization" tabindex="-1">
@@ -127,9 +113,6 @@
           </svg>
           <span>Hasty generalization</span>
         </h2>
-        <p class="definition"></p>
-        <p class="example"></p>
-        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="post-hoc" tabindex="-1">
@@ -141,9 +124,6 @@
           </svg>
           <span>Post hoc</span>
         </h2>
-        <p class="definition"></p>
-        <p class="example"></p>
-        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="red-herring" tabindex="-1">
@@ -154,9 +134,6 @@
           </svg>
           <span>Red herring</span>
         </h2>
-        <p class="definition"></p>
-        <p class="example"></p>
-        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="slippery-slope" tabindex="-1">
@@ -168,9 +145,6 @@
           </svg>
           <span>Slippery slope</span>
         </h2>
-        <p class="definition"></p>
-        <p class="example"></p>
-        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
 
       <article id="straw-man" tabindex="-1">
@@ -184,9 +158,6 @@
           </svg>
           <span>Straw man</span>
         </h2>
-        <p class="definition"></p>
-        <p class="example"></p>
-        <p class="tip"><strong data-text="spot">Spot it</strong> <span></span></p>
       </article>
     </div>
     <a class="back-top" href="#top"><span data-text="back">Back to top</span></a>
