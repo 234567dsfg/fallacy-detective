@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf6">
+  <title>Fallacy Detective</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">
+      <svg viewBox="0 0 46 46" width="43" height="43" aria-hidden="true" class="icon">
+        <path d="M28 28l4 4" stroke-width="4"/>
+        <rect x="29" y="32" width="16" height="8" rx="4" fill="var(--orange)" transform="rotate(45 37 36)" stroke-width="2.7"/>
+        <circle cx="18" cy="17.5" r="14.5" stroke-width="3.4" fill="var(--paper)"/>
+        <path d="M13.6 14a4.3 4.3 0 1 1 7.1 3.2Q18 19 18 20.1" stroke-width="3"/>
+        <circle cx="18" cy="24.5" r="1.6" fill="currentColor" stroke="none"/>
+      </svg>
+      Fallacy Detective
+    </div>
+    <div class="tools">
+      <button class="tool" id="help" aria-label="How to play" aria-haspopup="dialog">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 6c-2.8-1.9-6.2-2.2-10-1.4v14c3.8-.8 7.2-.5 10 1.4 2.8-1.9 6.2-2.2 10-1.4v-14C18.2 3.8 14.8 4.1 12 6Zm0 0v14"/>
+        </svg>
+        <span>How to play</span>
+      </button>
+      <button class="tool" id="sound" aria-label="Sound" aria-pressed="true" title="Mute sound">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+          <path class="waves" d="M16 8.5a5.3 5.3 0 0 1 0 7M19 5.5a9.2 9.2 0 0 1 0 13"/>
+          <path class="muted" d="m16.5 9.5 5 5m0-5-5 5"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="cover" id="cover" aria-label="Fallacy Detective">
+      <div class="intro" id="intro">
+        <h1>
+          <span class="first-line">Fallacy<svg viewBox="0 0 70 70" class="rays" aria-hidden="true">
+            <path d="M5 35Q5 19 11 5C13 0 20 2 19 8L11 36Q8 42 5 35M22 41Q32 23 46 14C51 11 56 17 51 22L27 45Q20 49 22 41M33 56Q44 49 62 47C68 46 69 53 64 55L36 61Q30 62 33 56"/>
+          </svg></span>
+          <span class="second-line">Detective<svg viewBox="0 0 485 30" preserveAspectRatio="none" class="underline" aria-hidden="true">
+            <path d="M3 21C58 5 166 1 241 2C344 2 427 11 480 21Q488 25 479 26C324 10 169 9 13 29Q-2 30 3 21"/>
+          </svg></span>
+        </h1>
+        <p class="description">Can you spot the logical fallacy hidden in each everyday argument?</p>
+        <div class="actions">
+          <button class="primary" id="start">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5c0-1.8 1.6-2.6 3.1-1.7l12 7.5a2 2 0 0 1 0 3.4l-12 7.5c-1.5.9-3.1.1-3.1-1.7Z"/></svg>
+            Start
+          </button>
+          <span class="details"><span id="count"></span><span class="dot" aria-hidden="true"></span>No timer</span>
+        </div>
+      </div>
+
+      <div class="intro" id="results" hidden>
+        <h1 tabindex="-1" id="result-title">Case closed!</h1>
+        <p class="final-score">Final score <strong id="final-score"></strong></p>
+        <p class="description" id="message"></p>
+        <button class="primary" id="replay">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 10a8.5 8.5 0 1 1 1 7m-1-13v6h6" stroke-width="2.7"/></svg>
+          Play again
+        </button>
+      </div>
+
+      <svg class="detective" viewBox="0 0 600 550" fill="none" stroke="#242321" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <defs>
+          <pattern id="tweed" width="43" height="43" patternUnits="userSpaceOnUse" patternTransform="rotate(-13)">
+            <path stroke="#703717" stroke-width="9" opacity=".25" d="M8 0v43M0 8h43"/>
+            <path stroke="#63371a" stroke-width="2" opacity=".52" d="M18 0v43M0 18h43"/>
+            <path stroke="#fff1ba" stroke-width="2.5" opacity=".58" d="M32 0v43M0 32h43"/>
+          </pattern>
+          <pattern id="shade" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+            <circle cx="3.5" cy="3.5" r="1.5" fill="#653316" stroke="none" opacity=".36"/>
+          </pattern>
+          <path id="crown" d="M171 165C176 104 216 63 278 53C351 41 401 84 417 141C329 134 253 145 171 165Z"/>
+          <path id="brim" d="M349 141C298 122 197 141 163 154C134 165 119 186 161 190C221 196 306 168 349 141Z"/>
+          <path id="flap" d="M352 138C366 113 405 107 427 136C446 161 456 195 441 205C425 216 393 186 352 138Z"/>
+          <path id="star" d="M0-21Q2-3 16 0Q2 2 0 21Q-3 3-16 0Q-2-3 0-21Z"/>
+        </defs>
+
+        <path stroke-width="3.3" stroke-dasharray="8 11" d="M397 366C448 298 572 277 562 199C555 144 488 152 493 193C499 248 599 192 533 98"/>
+        <path d="m500 60 37 24m-6-33-26 41" stroke="var(--orange)" stroke-width="10"/>
+        <use href="#star" transform="translate(110 97) rotate(12) scale(1.25)" stroke-width="3.1" fill="#ffbd45"/>
+        <use href="#star" transform="translate(69 148) rotate(-7) scale(.64)" fill="#242321"/>
+        <use href="#star" transform="translate(503 253) rotate(8) scale(.7)" fill="#ffbd45"/>
+        <use href="#star" transform="translate(95 465) rotate(8) scale(.87)" stroke-width="4" fill="#ffbd45"/>
+        <ellipse cx="310" cy="503" rx="202" ry="17" fill="#e8deca" opacity=".75" stroke="none"/>
+
+        <path fill="#333333" d="M377 450C423 466 501 458 504 411C506 382 469 361 478 333C487 303 524 302 545 334C602 421 524 517 393 491Z"/>
+        <path fill="#494949" stroke="none" d="M485 341C486 308 519 313 535 334C548 351 555 374 553 397C546 370 540 360 530 350C520 338 507 331 485 341Z"/>
+        <path d="M528 456q5-9 4-16m7 4q5-7 4-15" stroke="#666" stroke-width="3"/>
+        <path fill="#292929" d="M262 443L310 460L295 490Q293 505 278 506H213C199 505 194 498 199 487Q205 474 232 471ZM338 456L397 452L404 475Q433 478 431 496Q429 505 413 506H354Q341 506 340 492Z"/>
+        <path d="M217 500q0-8 5-11m7 12q0-7 5-10m134 8q0-7 5-11m7 12q0-7 5-10" stroke="#5a5854" stroke-width="3.2"/>
+
+        <path fill="#bb763d" stroke="none" d="M193 342L236 341L215 384Z"/>
+        <path fill="#e4aa5c" d="M245 311C208 336 209 402 177 450C192 467 242 477 276 476L289 463L298 478C347 481 404 473 442 453C412 405 430 333 372 302Z"/>
+        <path fill="#bb763d" stroke="none" d="M239 329Q258 414 201 458L182 449Q217 390 223 350ZM347 359L375 334L411 358Q417 423 438 452Q397 470 354 473L347 463Q374 446 347 359Z"/>
+        <path fill="url(#shade)" stroke="none" d="M211 372L258 378L232 462L185 448ZM335 408L409 391L435 453L353 466Z"/>
+        <path d="M291 378L288 460" stroke-width="3.7"/>
+        <path fill="#ffd28a" d="M240 296L196 342L233 350L217 367L290 402L268 326ZM352 298L396 334L357 351L376 363L291 402L314 323Z" stroke-width="4.2"/>
+        <path d="m266 352 23 49 28-48" fill="#6b3e25" stroke-width="4.4"/>
+        <path d="M242 302Q292 289 369 301L369 326Q324 361 238 328Z" fill="#ff772e"/>
+        <path fill="#ff7934" stroke-width="4" d="M274 343Q276 376 244 404L258 404L255 415L279 420Q298 393 297 350L324 386L346 368L305 336Z"/>
+        <path fill="#f9652d" d="M265 326Q280 315 303 330Q313 338 300 354Q290 363 271 355Q259 347 265 326Z" stroke-width="4"/>
+        <path d="M273 350Q283 343 282 336M266 402Q280 384 283 365M308 337Q333 334 349 324" stroke="#af4620" stroke-width="3"/>
+        <g fill="#48332a" stroke-width="3.7">
+          <circle cx="272" cy="439" r="6.5"/><circle cx="311" cy="438" r="6.5"/><circle cx="316" cy="410" r="6.5"/>
+        </g>
+        <path d="m332 414 64 5-2 18-62-4Z" fill="#ffd286" stroke-width="4"/>
+        <path d="M382 332C405 329 437 369 439 396Q440 420 420 430L377 411L366 386L379 362" fill="#e8ad5c"/>
+        <path fill="#bf7f43" stroke="none" d="M379 351Q417 362 434 387Q424 348 391 334Z"/>
+        <path d="M347 386Q353 369 374 374C393 378 407 391 402 407Q398 422 383 423L345 414Q331 404 347 386Z" fill="#343434"/>
+        <path d="M343 400q2-8 10-11m-2 19q2-8 10-10" stroke="#676566" stroke-width="3"/>
+        <path d="M391 372Q417 380 428 393L415 431Q401 441 374 420Q394 399 391 372Z" fill="#ffd089" stroke-width="4.3"/>
+        <path d="M411 391l-8 24" stroke-width="3"/>
+        <circle cx="413" cy="405" r="3.7" stroke-width="2.5" fill="#50372b"/>
+
+        <path d="M196 341Q173 342 155 330L117 385C133 415 164 437 194 418L216 391" fill="#eab463"/>
+        <path d="M201 375Q197 400 161 417L139 404L157 378Z" stroke="none" fill="#ba753c"/>
+        <path d="M157 327Q186 343 189 366L155 412Q123 400 114 374Z" fill="#ffd089" stroke-width="4.5"/>
+        <path d="M134 388Q148 386 162 368" stroke-width="3"/>
+
+        <path fill="#303031" d="M175 201Q143 154 148 82C149 60 198 91 235 125Q299 99 359 113C382 91 427 53 436 67Q450 87 426 182C436 197 442 216 442 230L456 221L448 249L461 246L445 271Q417 326 315 336Q208 344 164 286L149 266L163 265L148 239L165 242Z"/>
+        <path fill="#fe9a78" d="M163 102L166 143L187 130ZM390 115Q403 95 424 85Q423 109 414 133Z" stroke-width="3.5"/>
+        <path d="M310 327Q401 316 428 268L445 261Q418 319 310 331Q222 334 204 304Q256 328 310 327Z" fill="#212121" stroke="none"/>
+        <path d="M319 192Q340 179 359 189" stroke="#151515" stroke-width="8"/>
+        <ellipse cx="348" cy="233" rx="34" ry="40" fill="#fff5d7" stroke="#161616" stroke-width="4"/>
+        <ellipse cx="338" cy="233" rx="19.5" ry="27.5" fill="#1b1b1c" stroke="none"/>
+        <circle cx="345" cy="220" r="6.8" fill="white" stroke="none"/>
+        <circle cx="332" cy="244" r="3.2" fill="white" stroke="none"/>
+        <path d="M284 276Q292 271 304 274Q314 276 301 286Q294 292 283 280Z" fill="#ff9976" stroke="#1c1b19" stroke-width="3"/>
+        <path d="M296 289Q289 302 279 296M296 289Q305 305 318 290" stroke="#151515" stroke-width="4.7"/>
+        <path d="M410 249L472 233M412 260L480 259M410 271L466 286" stroke-width="3.8"/>
+        <path d="M367 280l5-9m6 7 5-9m6 7 4-8" stroke="#ff925e" stroke-width="4.5"/>
+
+        <path d="M280 60C253 63 236 43 244 30Q252 17 282 48C297 18 320 13 324 27C329 45 306 60 280 60Z" fill="#5a3b29"/>
+        <path d="M280 54L263 42M290 50L306 36" stroke-width="3.4"/>
+        <use href="#crown" fill="#e8aa62"/>
+        <path d="M282 53Q213 94 212 150L173 165C176 111 227 57 282 53Z" fill="#ffd48b" stroke="none"/>
+        <path d="M282 53Q338 59 365 140L416 140Q386 45 282 53Z" fill="#c28244" stroke="none"/>
+        <use href="#crown" fill="url(#tweed)"/>
+        <path d="M283 54Q219 82 211 150M284 55Q343 75 358 138" stroke-width="3.3"/>
+        <path d="M276 59Q213 92 215 144M291 54Q347 71 364 128" stroke-dasharray="4 6" stroke-width="1.8"/>
+        <ellipse cx="282" cy="53" rx="13" ry="7" fill="#835332" stroke-width="4" transform="rotate(-9 282 53)"/>
+        <use href="#brim" fill="#f4c17d"/>
+        <use href="#brim" fill="url(#tweed)"/>
+        <path d="M147 182Q223 191 324 149" stroke-width="2.6"/>
+        <use href="#flap" fill="#d1934f"/>
+        <use href="#flap" fill="url(#tweed)"/>
+        <path d="M362 138Q401 109 425 146" stroke-width="2.7"/>
+        <circle cx="429" cy="185" r="5" stroke-width="3.1" fill="#644327"/>
+
+        <g transform="rotate(38 213 232)">
+          <path fill="#eda64e" d="M201 318H225V354H201Z"/>
+          <rect x="195" y="341" width="36" height="112" rx="17" fill="#3b3736"/>
+          <rect x="194" y="335" width="38" height="16" rx="5" fill="#faba55" stroke-width="4"/>
+          <path d="M203 416V436" stroke="#736860" stroke-width="4.5"/>
+          <path d="M198 434H228" stroke="#ffad52" stroke-width="3"/>
+        </g>
+        <circle cx="213" cy="232" r="90" fill="#efac4a" stroke-width="6"/>
+        <path d="M137 203A81 81 0 0 1 263 167" stroke="#ffeaa0" stroke-width="5"/>
+        <circle cx="213" cy="232" r="78" fill="#465254" stroke-width="5"/>
+        <path d="M140 213Q150 178 180 165L158 244L148 265Q131 239 140 213Z" stroke="none" fill="#a2d5d1"/>
+        <path d="M148 202Q171 161 232 161Q276 171 286 208Q275 157 219 155Q171 152 148 202Z" fill="#efc37f" stroke="none"/>
+        <ellipse cx="223" cy="234" rx="47" ry="54" fill="#fffae6" stroke-width="5"/>
+        <ellipse cx="217" cy="236" rx="27" ry="37" fill="#202626" stroke="none"/>
+        <circle cx="227" cy="217" r="9.5" fill="white" stroke="none"/>
+        <circle cx="210" cy="248" r="4.8" fill="white" stroke="none"/>
+        <circle cx="213" cy="232" r="75.5" fill="#89e1e7" opacity=".12" stroke="none"/>
+        <path d="M155 210Q164 187 187 177" stroke="#fff" opacity=".88" stroke-width="10.7"/>
+        <circle cx="152" cy="226" r="5.2" fill="#fff" opacity=".84" stroke="none"/>
+        <path d="M272 256Q267 271 251 282" stroke="#fff" opacity=".73" stroke-width="6"/>
+        <path d="M155 378Q151 391 132 389Q113 385 108 368Q101 355 112 345Q113 329 129 330Q138 319 151 327Q164 329 165 344Q177 351 170 365Q166 376 155 378Z" fill="#353535"/>
+        <path d="M113 344Q111 354 127 363M129 330Q122 342 139 351" stroke="#1e1d1d" stroke-width="4.2"/>
+        <path d="M142 332Q149 332 154 339" stroke="#696664" stroke-width="3.5"/>
+        <path d="M75 305L47 313M88 324L66 340M73 284L58 280" stroke-width="6"/>
+      </svg>
+    </section>
+
+    <section id="quiz" aria-label="Quiz" hidden>
+      <div class="status">
+        <h2 id="progress" tabindex="-1"></h2>
+        <div class="score">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffbe45" d="m12 2 3.2 6.6 7.1 1-5.1 5 1.2 7.1-6.4-3.4-6.4 3.4 1.2-7.1-5.1-5 7.1-1Z"/></svg>
+          <span id="score"></span>
+        </div>
+      </div>
+      <div class="progress-track" id="track" aria-hidden="true"></div>
+      <blockquote id="argument"></blockquote>
+      <h3 id="prompt">Which fallacy is this?</h3>
+      <div id="options" role="group" aria-labelledby="prompt"></div>
+      <div id="feedback" role="status" aria-atomic="true"></div>
+      <button class="primary" id="next" hidden>Next</button>
+    </section>
+  </main>
+
+  <dialog id="instructions" aria-labelledby="help-title">
+    <form method="dialog">
+      <button class="tool" aria-label="Close" autofocus>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </form>
+    <h2 id="help-title">How to play</h2>
+    <p>A logical fallacy is a mistake in reasoning. Your job is to find it.</p>
+    <ol>
+      <li>Read the argument and pick one of the four fallacies.</li>
+      <li>Check the explanation. You earn one point for each correct answer.</li>
+      <li>Select <b>Next</b> to continue. There’s no time limit.</li>
+    </ol>
+    <p class="shortcuts">Use <kbd>A</kbd> – <kbd>D</kbd> to answer and <kbd>Enter</kbd> to continue.</p>
+  </dialog>
+</body>
+</html>
