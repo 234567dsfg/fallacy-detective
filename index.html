@@ -87,11 +87,29 @@
             <span id="count"></span>
           </span>
         </div>
+        <div class="records">
+          <p class="best-score" role="status">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path id="trophy" d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v2a5 5 0 0 0 5 5m11-7h4v2a5 5 0 0 1-5 5m-5 3v5m-4 1h8"/>
+            </svg>
+            Best score <strong id="start-best"></strong>
+          </p>
+          <button type="button" id="reset-scores" aria-haspopup="dialog">Reset high scores</button>
+        </div>
+        <p class="score-note" id="score-note" role="status"></p>
       </div>
 
       <div class="intro" id="results" hidden>
         <h1 tabindex="-1" id="result-title">Case closed!</h1>
         <p class="final-score">Final score <span id="final-difficulty"></span><strong id="final-score"></strong></p>
+        <div class="records" role="status">
+          <p class="best-score">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#trophy"/></svg>
+            Best score <strong id="final-best"></strong>
+          </p>
+          <strong id="new-record" hidden>New high score!</strong>
+        </div>
+        <p class="score-note" id="result-note"></p>
         <p class="description" id="message"></p>
         <div class="actions">
           <button class="primary" id="replay">
@@ -300,6 +318,15 @@
       <button class="primary" id="next" hidden>Next</button>
     </section>
   </main>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <h2 id="reset-title">Reset high scores?</h2>
+    <p id="reset-description">This clears your best scores for all four modes in this browser. You can’t undo this.</p>
+    <form method="dialog" class="actions">
+      <button autofocus>Cancel</button>
+      <button id="confirm-reset">Reset all scores</button>
+    </form>
+  </dialog>
 
   <dialog id="instructions" aria-labelledby="help-title">
     <form method="dialog">

@@ -262,6 +262,25 @@ h1 span { color: var(--gold); }
 
 .actions { gap: 1.5rem; flex-wrap: wrap; }
 .details { font-size: 1rem; color: var(--muted); gap: .5rem; }
+.records, .best-score { display: flex; align-items: center; }
+.records { flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: 1rem; }
+.best-score { gap: .45rem; color: var(--muted); font-size: .96rem; }
+.best-score strong { color: var(--gold); font-variant-numeric: tabular-nums; }
+#new-record { color: var(--green); }
+.score-note { color: var(--muted); font-size: .9rem; }
+.score-note:not(:empty) { margin-top: .5rem; }
+#reset-scores {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: .86rem;
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+#reset-scores:hover { color: var(--gold); }
+
 .primary {
   min-width: 12.5rem;
   min-height: 3.65rem;
@@ -410,7 +429,10 @@ dialog {
 }
 
 dialog::backdrop { background: #020910ce; }
-dialog form { float: right; }
+#instructions form { float: right; }
+#reset-dialog .actions { margin-top: 1.5rem; gap: .75rem; justify-content: end; }
+#reset-dialog button { padding: .6rem 1rem; border-radius: .75rem; }
+#confirm-reset { background: var(--red); color: var(--navy); }
 dialog .tool { min-width: 44px; }
 dialog h2 { font-size: 2rem; margin-bottom: 1rem; }
 dialog ol { padding-left: 1.35rem; margin: 1.2rem 0; }
@@ -510,7 +532,7 @@ kbd { padding: .15em .45em; border: 1px solid var(--control); background: var(--
   h1 { font-size: clamp(3.1rem, min(15.5vw, 8.8svh), 5.25rem); }
   .description { margin: 1.1rem auto 1.25rem; max-width: 22em; }
   .difficulty, .timed-mode { width: min(100%, 21rem); margin-inline: auto; text-align: left; }
-  .actions { justify-content: center; }
+  .actions, .records { justify-content: center; }
   .timed-mode { margin-block: .5rem 1rem; }
   #difficulty-label, #timed-label { width: 8.6rem; }
   .final-score { margin-top: 1.25rem; }
@@ -586,6 +608,8 @@ kbd { padding: .15em .45em; border: 1px solid var(--control); background: var(--
   .difficulty label { width: 4.9rem; gap: .3rem; }
   #time-limit, .details { font-size: .85rem; }
   .actions { gap: .8rem; }
+  .records { gap: .25rem .75rem; margin-top: .6rem; }
+  .best-score { font-size: .88rem; gap: .3rem; }
 }
 
 @media (max-width: 340px) {
@@ -618,7 +642,8 @@ kbd { padding: .15em .45em; border: 1px solid var(--control); background: var(--
 }
 
 @media (width < 600px) and (max-height: 600px) {
-  .detective { width: 25svh; }
+  .detective { width: 21svh; }
+  .records { margin-top: .3rem; }
   .description { font-size: 1rem; margin: .65rem auto; }
   .progress-track { margin: .55rem 0 1rem; }
   .answer { min-height: 48px; }

@@ -242,6 +242,77 @@ let score = 0;
 let selectedAnswer = null;
 let audio;
 
+const scoresKey = "fallacy-detective:best-scores";
+const scoreNote = document.querySelector("#score-note");
+const temporaryScores = "High scores are temporary while browser storage is unavailable.";
+let bestScores = {};
+let storageAvailable = true;
+
+function scoreMode(level) {
+  return level + (timed.checked ? "-timed" : "-untimed");
+}
+
+function getBestScore(mode) {
+  if (storageAvailable) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(scoresKey));
+      bestScores = saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+    } catch (error) {
+      if (error instanceof SyntaxError) bestScores = {};
+      else storageAvailable = false;
+    }
+  }
+  const best = bestScores[mode];
+  return Number.isInteger(best) && best >= 0 && best <= roundSize ? best : 0;
+}
+
+function showStartBest() {
+  const level = document.querySelector('input[name="difficulty"]:checked').value;
+  const best = getBestScore(scoreMode(level));
+  document.querySelector("#start-best").textContent = best + " / " + roundSize;
+  scoreNote.textContent = storageAvailable ? "" : temporaryScores;
+}
+
+function recordScore() {
+  const mode = scoreMode(difficulty);
+  const previous = getBestScore(mode);
+  const improved = score > previous;
+  if (improved) {
+    bestScores[mode] = score;
+    if (storageAvailable) {
+      try {
+        localStorage.setItem(scoresKey, JSON.stringify(bestScores));
+      } catch {
+        storageAvailable = false;
+      }
+    }
+  }
+  document.querySelector("#final-best").textContent = Math.max(previous, score) + " / " + roundSize;
+  document.querySelector("#new-record").hidden = !improved;
+  document.querySelector("#result-note").textContent = storageAvailable ? "" : temporaryScores;
+}
+
+intro.addEventListener("change", showStartBest);
+document.querySelector("#reset-scores").addEventListener("click", () => {
+  document.querySelector("#reset-dialog").showModal();
+});
+document.querySelector("#confirm-reset").addEventListener("click", () => {
+  bestScores = {};
+  try {
+    localStorage.removeItem(scoresKey);
+    storageAvailable = true;
+  } catch {
+    storageAvailable = false;
+  }
+  showStartBest();
+  scoreNote.textContent = storageAvailable ? "High scores reset." : "Only scores on this page could be reset.";
+});
+
+window.addEventListener("storage", event => {
+  if (event.key === scoresKey || event.key === null) showStartBest();
+});
+showStartBest();
+
 document.querySelector("#count").textContent = roundSize + " questions";
 document.querySelector("#round-size").textContent = roundSize;
 document.querySelector("#bank-size").textContent = questions.length;
@@ -378,6 +449,7 @@ function finishGame() {
   results.hidden = false;
   document.querySelector("#final-difficulty").textContent = difficulty + (timed.checked ? " · Timed" : " mode");
   document.querySelector("#final-score").textContent = score + " / " + round.length;
+  recordScore();
 
   let message;
   if (score === round.length) {
@@ -418,6 +490,7 @@ document.querySelector("#replay").addEventListener("click", startGame);
 document.querySelector("#change-difficulty").addEventListener("click", () => {
   results.hidden = true;
   intro.hidden = false;
+  showStartBest();
   document.querySelector('input[name="difficulty"]:checked').focus();
 });
 document.querySelector("#help").addEventListener("click", () => instructions.showModal());
@@ -463,6 +536,7 @@ document.querySelector(".page-nav").addEventListener("click", event => {
 });
 
 window.addEventListener("pageshow", () => {
+  showStartBest();
   let game;
   try {
     game = JSON.parse(sessionStorage.getItem(savedGameKey));
