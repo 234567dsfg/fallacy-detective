@@ -53,6 +53,17 @@
           </svg></span>
         </h1>
         <p class="description">Can you spot the logical fallacy hidden in each everyday argument?</p>
+        <div class="difficulty" role="radiogroup" aria-labelledby="difficulty-label">
+          <span id="difficulty-label">Difficulty</span>
+          <label>
+            <input type="radio" name="difficulty" value="Easy" checked>
+            Easy
+          </label>
+          <label>
+            <input type="radio" name="difficulty" value="Hard">
+            Hard
+          </label>
+        </div>
         <div class="actions">
           <button class="primary" id="start">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5c0-1.8 1.6-2.6 3.1-1.7l12 7.5a2 2 0 0 1 0 3.4l-12 7.5c-1.5.9-3.1.1-3.1-1.7Z"/></svg>
@@ -64,12 +75,15 @@
 
       <div class="intro" id="results" hidden>
         <h1 tabindex="-1" id="result-title">Case closed!</h1>
-        <p class="final-score">Final score <strong id="final-score"></strong></p>
+        <p class="final-score">Final score <span id="final-difficulty"></span><strong id="final-score"></strong></p>
         <p class="description" id="message"></p>
-        <button class="primary" id="replay">
-          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 10a8.5 8.5 0 1 1 1 7m-1-13v6h6" stroke-width="2.7"/></svg>
-          Play again
-        </button>
+        <div class="actions">
+          <button class="primary" id="replay">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 10a8.5 8.5 0 1 1 1 7m-1-13v6h6" stroke-width="2.7"/></svg>
+            Play again
+          </button>
+          <button id="change-difficulty">Change difficulty</button>
+        </div>
       </div>
 
       <svg class="detective" viewBox="0 0 600 550" fill="none" stroke="#242321" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -213,6 +227,7 @@
     <h2 id="help-title">How to play</h2>
     <p>A logical fallacy is a mistake in reasoning. Each round draws <span id="round-size"></span> random arguments from a set of <span id="bank-size"></span>.</p>
     <ol>
+      <li>Choose <b>Easy</b> for distinct choices or <b>Hard</b> for fallacies that are easy to mix up.</li>
       <li>Read the argument and pick one of the four fallacies.</li>
       <li>Check the explanation. You earn one point for each correct answer.</li>
       <li>Select <b>Next</b> to continue. There’s no time limit.</li>
