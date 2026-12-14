@@ -320,6 +320,67 @@ h1 span { color: var(--gold); }
 
 .final-score strong { display: block; margin-top: .65rem; font: 400 3.8rem/1 var(--display); color: var(--gold); }
 
+main:has(#round-review:not([hidden])) {
+  align-content: start;
+  gap: 2rem;
+  padding-top: 1.5rem;
+}
+
+.cover:has(#results:not([hidden])), #round-review { width: min(90%, 67rem); }
+#results:not([hidden]) ~ .detective { width: min(100%, 31rem); justify-self: center; margin: 0; }
+#results .description { margin-block: 1rem 1.35rem; }
+
+#round-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  border-top: 1px solid var(--edge);
+  padding-top: 2rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+#round-review h2 {
+  color: var(--ink);
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  margin-bottom: .5rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.review-jump { display: none; }
+#mistakes article {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+  padding: clamp(1rem, 2.2vw, 1.65rem);
+  margin-top: 1.15rem;
+}
+
+#mistakes h3 { font-size: 1.3rem; color: var(--gold); margin: 0 0 .6rem; }
+.missed-argument { color: var(--ink); font-size: 1.075rem; }
+#mistakes dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .4rem 1rem;
+  padding-block: .9rem;
+  border-block: 1px solid var(--edge);
+}
+#mistakes dd { color: var(--state); font-weight: 700; margin: 0; }
+
+#review-list { margin: 1rem 0 0; padding: 0; list-style: none; }
+#review-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: .75rem;
+  padding: .35rem 0 1rem;
+  border-top: 1px solid var(--edge);
+}
+#review-list a { display: flex; align-items: center; min-height: 44px; font-weight: 700; }
+#review-list a:hover { color: var(--ink); }
+#review-list span, #review-list p { font-size: .94rem; }
+#review-list p { grid-column: 1 / -1; }
+
 main:has(#quiz:not([hidden])) { padding: 1rem 0 2rem; }
 #quiz {
   width: min(90%, 48rem);
@@ -461,6 +522,8 @@ kbd { padding: .15em .45em; border: 1px solid var(--control); background: var(--
   line-height: 1.55;
 }
 
+.entries article:target { border-color: var(--gold); }
+
 .entries h2 {
   display: flex;
   align-items: center;
@@ -519,6 +582,9 @@ kbd { padding: .15em .45em; border: 1px solid var(--control); background: var(--
 }
 
 @media (max-width: 860px) {
+  #results:not([hidden]) ~ .detective { width: min(50vw, 21svh, 13rem); }
+  #round-review { grid-template-columns: minmax(0, 1fr); }
+  #round-review:has(#mistakes article) .review-jump { display: inline-flex; align-items: center; min-height: 44px; }
   .toolbar { grid-template-columns: auto 1fr auto; }
   .page-nav { justify-self: center; gap: 1.25rem; }
   .brand { font-size: 1.2rem; gap: .45rem; }
@@ -557,6 +623,12 @@ kbd { padding: .15em .45em; border: 1px solid var(--control); background: var(--
 }
 
 @media (width < 600px) {
+  main:has(#round-review:not([hidden])) { gap: 1rem; padding-top: .75rem; }
+  #round-review { padding-top: 1.5rem; }
+  #mistakes .missed-argument { font-size: 1rem; }
+  #mistakes dl { grid-template-columns: 1fr; gap: 0; }
+  #mistakes dt { font-size: .9rem; }
+  #mistakes dd + dt { margin-top: .6rem; }
   .toolbar {
     display: flex;
     justify-content: space-between;

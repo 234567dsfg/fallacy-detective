@@ -215,6 +215,9 @@ const cover = document.querySelector("#cover");
 const intro = document.querySelector("#intro");
 const quiz = document.querySelector("#quiz");
 const results = document.querySelector("#results");
+const roundReview = document.querySelector("#round-review");
+const mistakes = document.querySelector("#mistakes");
+const reviewList = document.querySelector("#review-list");
 const progress = document.querySelector("#progress");
 const track = document.querySelector("#track");
 const scoreLabel = document.querySelector("#score");
@@ -273,11 +276,11 @@ function showStartBest() {
   scoreNote.textContent = storageAvailable ? "" : temporaryScores;
 }
 
-function recordScore() {
+function recordScore(savedGame) {
   const mode = scoreMode(difficulty);
   const previous = getBestScore(mode);
   const improved = score > previous;
-  if (improved) {
+  if (improved && !savedGame) {
     bestScores[mode] = score;
     if (storageAvailable) {
       try {
@@ -288,7 +291,7 @@ function recordScore() {
     }
   }
   document.querySelector("#final-best").textContent = Math.max(previous, score) + " / " + roundSize;
-  document.querySelector("#new-record").hidden = !improved;
+  document.querySelector("#new-record").hidden = !(savedGame?.newRecord ?? improved);
   document.querySelector("#result-note").textContent = storageAvailable ? "" : temporaryScores;
 }
 
@@ -330,6 +333,7 @@ function shuffled(items) {
 }
 
 function startGame() {
+  roundReview.hidden = true;
   difficulty = document.querySelector('input[name="difficulty"]:checked').value;
   round = shuffled(questions).slice(0, roundSize).map(question => {
     const distractors = difficulty === "Hard" ? question.hardDistractors : question.easyDistractors;
@@ -415,6 +419,7 @@ function checkAnswer(selected, restoring = false) {
   }
   selectedAnswer = selected;
   const question = round[current];
+  question.choice = selected === timedOut ? null : question.options[selected];
   const correct = question.options.indexOf(question.answer);
   const isRight = selected === correct;
   if (isRight && !restoring) score++;
@@ -442,14 +447,120 @@ function checkAnswer(selected, restoring = false) {
   if (!restoring) playSound(isRight ? [523, 659, 784] : [330, 247]);
 }
 
-function finishGame() {
+const confusionKey = "fallacy-detective:confusions";
+const fallacies = [...new Set(questions.map(question => question.answer))];
+let confusions = {};
+let canSaveConfusions = true;
+
+function loadConfusions() {
+  if (!canSaveConfusions) return;
+  try {
+    const saved = JSON.parse(localStorage.getItem(confusionKey));
+    confusions = {};
+    for (const answer of fallacies) {
+      for (const choice of fallacies) {
+        const count = saved?.[answer]?.[choice];
+        if (answer !== choice && Number.isSafeInteger(count) && count > 0) {
+          confusions[answer] ??= {};
+          confusions[answer][choice] = count;
+        }
+      }
+    }
+  } catch (error) {
+    if (error instanceof SyntaxError) confusions = {};
+    else canSaveConfusions = false;
+  }
+}
+
+function recordConfusions(missed) {
+  const guesses = missed.filter(question => question.choice);
+  if (!guesses.length) return;
+  for (const { answer, choice } of guesses) {
+    confusions[answer] ??= {};
+    confusions[answer][choice] = (confusions[answer][choice] || 0) + 1;
+  }
+  if (!canSaveConfusions) return;
+  try {
+    localStorage.setItem(confusionKey, JSON.stringify(confusions));
+  } catch {
+    canSaveConfusions = false;
+  }
+}
+
+function textElement(tag, text, className = "") {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  return element;
+}
+
+function showMistakes(missed) {
+  mistakes.replaceChildren();
+  document.querySelector("#round-summary").textContent = missed.length
+    ? missed.length + (missed.length === 1 ? " question to revisit" : " questions to revisit") + " this round."
+    : "You got every question right this round.";
+
+  for (const question of missed) {
+    const card = document.createElement("article");
+    const answers = document.createElement("dl");
+    answers.append(
+      textElement("dt", "Your answer"),
+      textElement("dd", question.choice ?? "No answer — time ran out", "wrong"),
+      textElement("dt", "Correct answer"),
+      textElement("dd", question.answer, "right")
+    );
+    card.append(
+      textElement("h3", "Question " + (round.indexOf(question) + 1)),
+      textElement("p", question.argument, "missed-argument"),
+      answers,
+      textElement("p", question.explanation)
+    );
+    mistakes.append(card);
+  }
+}
+
+function showReviewList() {
+  const ranked = Object.entries(confusions).map(([answer, counts]) => ({
+    answer,
+    total: Object.values(counts).reduce((sum, count) => sum + count, 0),
+    choices: Object.entries(counts).sort((a, b) => b[1] - a[1])
+  }));
+  ranked.sort((a, b) => b.total - a.total || a.answer.localeCompare(b.answer));
+
+  reviewList.replaceChildren();
+  document.querySelector("#review-summary").textContent = ranked.length
+    ? "Ranked by wrong answers across all games. Select a fallacy to open its Guide entry."
+    : "No mix-ups recorded yet. Timeouts don’t count toward this list.";
+  document.querySelector("#review-note").textContent = canSaveConfusions
+    ? "" : "Review history is temporary while browser storage is unavailable.";
+  for (const { answer, total, choices } of ranked) {
+    const item = document.createElement("li");
+    const link = textElement("a", answer);
+    link.href = "guide.html#" + answer.toLowerCase().replaceAll(" ", "-");
+    const choicesText = choices.map(([choice, count]) => choice + " ×" + count).join(", ");
+    item.append(
+      link,
+      textElement("span", total + (total === 1 ? " miss" : " misses")),
+      textElement("p", "You chose " + choicesText)
+    );
+    reviewList.append(item);
+  }
+}
+
+function finishGame(savedGame) {
   quiz.hidden = true;
   intro.hidden = true;
   cover.hidden = false;
   results.hidden = false;
   document.querySelector("#final-difficulty").textContent = difficulty + (timed.checked ? " · Timed" : " mode");
   document.querySelector("#final-score").textContent = score + " / " + round.length;
-  recordScore();
+  recordScore(savedGame);
+  const missed = round.filter(question => question.choice !== undefined && question.choice !== question.answer);
+  loadConfusions();
+  if (!savedGame) recordConfusions(missed);
+  showMistakes(missed);
+  showReviewList();
+  roundReview.hidden = false;
 
   let message;
   if (score === round.length) {
@@ -465,7 +576,7 @@ function finishGame() {
   document.querySelector("#message").textContent = message;
   window.scrollTo(0, 0);
   document.querySelector("#result-title").focus({ preventScroll: true });
-  playSound([392, 523, 659, 784]);
+  if (!savedGame) playSound([392, 523, 659, 784]);
 }
 
 function playSound(notes) {
@@ -489,6 +600,7 @@ document.querySelector("#start").addEventListener("click", startGame);
 document.querySelector("#replay").addEventListener("click", startGame);
 document.querySelector("#change-difficulty").addEventListener("click", () => {
   results.hidden = true;
+  roundReview.hidden = true;
   intro.hidden = false;
   showStartBest();
   document.querySelector('input[name="difficulty"]:checked').focus();
@@ -522,18 +634,22 @@ document.addEventListener("keydown", event => {
 
 const savedGameKey = "fallacy-detective:guide";
 
-document.querySelector(".page-nav").addEventListener("click", event => {
-  if (quiz.hidden || !event.target.closest("a") || event.ctrlKey || event.metaKey) return;
+function saveForGuide(event) {
+  if (quiz.hidden && roundReview.hidden) return;
+  if (!event.target.closest('a[href^="guide.html"]') || event.ctrlKey || event.metaKey) return;
   const game = {
     round, current, score, difficulty, selectedAnswer, soundOn: sound.ariaPressed === "true",
-    timed: timed.checked, deadline, timeLeft
+    timed: timed.checked, deadline, timeLeft, newRecord: !document.querySelector("#new-record").hidden
   };
   try {
     sessionStorage.setItem(savedGameKey, JSON.stringify(game));
   } catch {
     // The guide is still available if the browser blocks storage.
   }
-});
+}
+
+document.querySelector(".page-nav").addEventListener("click", saveForGuide);
+reviewList.addEventListener("click", saveForGuide);
 
 window.addEventListener("pageshow", () => {
   showStartBest();
@@ -544,7 +660,7 @@ window.addEventListener("pageshow", () => {
   } catch {
     return;
   }
-  if (!game || !game.round?.[game.current]) return;
+  if (!game?.round?.length || (!game.round[game.current] && game.current !== game.round.length)) return;
   difficulty = game.difficulty === "Hard" ? "Hard" : "Easy";
   document.querySelector('input[name="difficulty"][value="' + difficulty + '"]').checked = true;
   round = game.round;
@@ -552,5 +668,6 @@ window.addEventListener("pageshow", () => {
   score = game.score;
   timed.checked = Boolean(game.timed);
   setSound(game.soundOn);
-  showQuestion(game);
+  if (current === round.length) finishGame(game);
+  else showQuestion(game);
 });

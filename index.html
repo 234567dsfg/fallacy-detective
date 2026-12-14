@@ -317,6 +317,21 @@
       <div id="feedback" role="status" aria-atomic="true"></div>
       <button class="primary" id="next" hidden>Next</button>
     </section>
+
+    <div id="round-review" hidden>
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">Your results</h2>
+        <p id="round-summary"></p>
+        <a class="review-jump" href="#review-heading">Fallacies to review ↓</a>
+        <div id="mistakes"></div>
+      </section>
+      <aside aria-labelledby="review-heading">
+        <h2 id="review-heading" tabindex="-1">Fallacies to review</h2>
+        <p id="review-summary"></p>
+        <ol id="review-list"></ol>
+        <p class="score-note" id="review-note"></p>
+      </aside>
+    </div>
   </main>
 
   <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
