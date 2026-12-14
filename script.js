@@ -199,7 +199,7 @@ const roundSize = 10;
 let round = [];
 let current = 0;
 let score = 0;
-let answered = false;
+let selectedAnswer = null;
 let audio;
 
 document.querySelector("#count").textContent = roundSize + " questions";
@@ -225,8 +225,6 @@ function startGame() {
   }));
   current = 0;
   score = 0;
-  cover.hidden = true;
-  quiz.hidden = false;
   showQuestion();
 }
 
@@ -235,8 +233,10 @@ function updateScore() {
 }
 
 function showQuestion() {
+  cover.hidden = true;
+  quiz.hidden = false;
   const question = round[current];
-  answered = false;
+  selectedAnswer = null;
   progress.textContent = "Question " + (current + 1) + " of " + round.length;
   updateScore();
   for (let i = 0; i < track.children.length; i++) {
@@ -262,13 +262,13 @@ function showQuestion() {
   progress.focus({ preventScroll: true });
 }
 
-function checkAnswer(selected) {
-  if (answered) return;
-  answered = true;
+function checkAnswer(selected, restoring = false) {
+  if (selectedAnswer !== null) return;
+  selectedAnswer = selected;
   const question = round[current];
   const correct = question.options.indexOf(question.answer);
   const isRight = selected === correct;
-  if (isRight) score++;
+  if (isRight && !restoring) score++;
   updateScore();
 
   for (const button of options.children) button.disabled = true;
@@ -288,7 +288,7 @@ function checkAnswer(selected) {
   if (next.getBoundingClientRect().bottom > window.innerHeight - 18) {
     next.scrollIntoView({ block: "end" });
   }
-  playSound(isRight ? [523, 659, 784] : [330, 247]);
+  if (!restoring) playSound(isRight ? [523, 659, 784] : [330, 247]);
 }
 
 function finishGame() {
@@ -336,10 +336,14 @@ document.querySelector("#start").addEventListener("click", startGame);
 document.querySelector("#replay").addEventListener("click", startGame);
 document.querySelector("#help").addEventListener("click", () => instructions.showModal());
 
-sound.addEventListener("click", () => {
-  const enabled = sound.ariaPressed === "false";
+function setSound(enabled) {
   sound.ariaPressed = String(enabled);
   sound.title = enabled ? "Mute sound" : "Enable sound";
+}
+
+sound.addEventListener("click", () => {
+  const enabled = sound.ariaPressed === "false";
+  setSound(enabled);
   if (enabled) playSound([523, 659]);
 });
 
@@ -352,7 +356,36 @@ next.addEventListener("click", () => {
 document.addEventListener("keydown", event => {
   if (instructions.open || event.ctrlKey || event.metaKey || event.altKey) return;
   if (event.key === "Enter" && event.repeat) event.preventDefault();
-  if (quiz.hidden || answered || event.repeat) return;
+  if (quiz.hidden || selectedAnswer !== null || event.repeat) return;
   const index = ["a", "b", "c", "d"].indexOf(event.key.toLowerCase());
   if (index !== -1) options.children[index].click();
+});
+
+const savedGameKey = "fallacy-detective:guide";
+
+document.querySelector(".page-nav").addEventListener("click", event => {
+  if (quiz.hidden || !event.target.closest("a") || event.ctrlKey || event.metaKey) return;
+  const game = { round, current, score, selectedAnswer, soundOn: sound.ariaPressed === "true" };
+  try {
+    sessionStorage.setItem(savedGameKey, JSON.stringify(game));
+  } catch {
+    // The guide is still available if the browser blocks storage.
+  }
+});
+
+window.addEventListener("pageshow", () => {
+  let game;
+  try {
+    game = JSON.parse(sessionStorage.getItem(savedGameKey));
+    sessionStorage.removeItem(savedGameKey);
+  } catch {
+    return;
+  }
+  if (!game || !game.round?.[game.current]) return;
+  round = game.round;
+  current = game.current;
+  score = game.score;
+  setSound(game.soundOn);
+  showQuestion();
+  if (game.selectedAnswer !== null) checkAnswer(game.selectedAnswer, true);
 });
