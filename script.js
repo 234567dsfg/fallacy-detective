@@ -350,6 +350,7 @@ function checkAnswer(selected, restoring = false) {
   updateScore();
 
   for (const button of options.children) button.disabled = true;
+  if (!restoring && selected !== timedOut) options.children[selected].classList.add("chosen");
   options.children[correct].classList.add("right");
   options.children[correct].firstChild.textContent = "✓";
   if (!isRight && selected !== timedOut) {
