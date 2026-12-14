@@ -58,6 +58,126 @@ const questions = [
     options: ["Appeal to authority", "Bandwagon", "Ad hominem", "Straw man"],
     answer: "Bandwagon",
     explanation: "The speaker treats popularity as proof of speed. Those neighbors might have signed up because of a discount or a lack of other options."
+  },
+  {
+    argument: "Luis says the total on the class trip budget is off by $80. This is the guy who wore his shirt inside out on picture day. I’m not wasting time checking his math.",
+    options: ["Hasty generalization", "Ad hominem", "Appeal to authority", "Circular reasoning"],
+    answer: "Ad hominem",
+    explanation: "The speaker uses an embarrassing story about Luis to dismiss his calculation. Adding up the expenses would settle the question."
+  },
+  {
+    argument: "Priya found a way to cut the time we spend packing orders. Have you seen the mess on her desk? There’s no way her idea is worth trying.",
+    options: ["Ad hominem", "Straw man", "Slippery slope", "False dilemma"],
+    answer: "Ad hominem",
+    explanation: "The criticism targets Priya’s tidiness. A messy desk tells us little about how fast her packing method would be."
+  },
+  {
+    argument: "The library wants one quiet room for people who need to study. If the staff expect absolute silence everywhere, where are we supposed to hold story time?",
+    options: ["Slippery slope", "Bandwagon", "Straw man", "Post hoc"],
+    answer: "Straw man",
+    explanation: "The speaker turns a proposal for one quiet room into a demand for silence throughout the library. Story time could continue in another room."
+  },
+  {
+    argument: "Our editor asked us to label the photos we create with AI. I think banning digital tools from the school paper would take us back to the Stone Age.",
+    options: ["Red herring", "Ad hominem", "Appeal to authority", "Straw man"],
+    answer: "Straw man",
+    explanation: "The editor asked for labels. The speaker argues against a sweeping ban the editor never proposed."
+  },
+  {
+    argument: "If we let the team skip one Monday meeting, soon people will start skipping client calls. Then we’ll lose every account and have to close the company.",
+    options: ["Slippery slope", "False dilemma", "Hasty generalization", "Post hoc"],
+    answer: "Slippery slope",
+    explanation: "The speaker predicts a chain of increasingly serious consequences without explaining why canceling one internal meeting would make people neglect clients."
+  },
+  {
+    argument: "If we let Maya stay up late for the meteor shower, she’ll want a later bedtime every night. Then she’ll sleep through school and end up repeating the year.",
+    options: ["Straw man", "Red herring", "Slippery slope", "Circular reasoning"],
+    answer: "Slippery slope",
+    explanation: "The speaker treats a series of uncertain steps as inevitable. A special occasion could easily stay a one-time exception."
+  },
+  {
+    argument: "We have two choices for the old train station. We can tear it down now or leave it empty forever.",
+    options: ["Bandwagon", "False dilemma", "Appeal to authority", "Slippery slope"],
+    answer: "False dilemma",
+    explanation: "The speaker rules out other possibilities without considering them. The town could renovate the station or find a new use for it."
+  },
+  {
+    argument: "The salesperson told me I could buy the premium camera or settle for blurry vacation photos. I guess I’ll have to pay for the upgrade.",
+    options: ["Ad hominem", "Post hoc", "Circular reasoning", "False dilemma"],
+    answer: "False dilemma",
+    explanation: "The sales pitch ignores cameras at other prices that could also take sharp photos."
+  },
+  {
+    argument: "That award-winning chef says the bright streak in our night sky photo is a comet. With three cooking shows and all those awards, she must know what she’s talking about.",
+    options: ["Appeal to authority", "Hasty generalization", "Bandwagon", "Circular reasoning"],
+    answer: "Appeal to authority",
+    explanation: "The speaker relies on the chef’s culinary reputation to identify an object in the sky. Her cooking awards give no reason to trust her judgment about astronomy."
+  },
+  {
+    argument: "A famous architect says listening to piano music helps you memorize vocabulary twice as fast. He designed our entire campus, so I’ll take his word for it.",
+    options: ["Post hoc", "Ad hominem", "Appeal to authority", "Straw man"],
+    answer: "Appeal to authority",
+    explanation: "The architect’s accomplishments concern building design. The claim about memory needs evidence from people studying how we learn."
+  },
+  {
+    argument: "The first three strawberries I picked from our garden were sour. We might as well skip the harvest because the whole crop is going to taste awful.",
+    options: ["Hasty generalization", "Post hoc", "Slippery slope", "False dilemma"],
+    answer: "Hasty generalization",
+    explanation: "The speaker judges an entire crop from three early berries. Fruit picked later or from different plants might be sweeter."
+  },
+  {
+    argument: "I read the first two reviews under that laptop ad, and both buyers said the hinges broke. Clearly every laptop in this model line has faulty hinges.",
+    options: ["Appeal to authority", "Bandwagon", "Circular reasoning", "Hasty generalization"],
+    answer: "Hasty generalization",
+    explanation: "Two customer reports can flag a possible problem, but they cannot establish how common it is across the entire model line."
+  },
+  {
+    argument: "Our office has a promotion system that’s completely fair. You can tell because everyone who gets promoted is chosen fairly.",
+    options: ["False dilemma", "Circular reasoning", "Ad hominem", "Red herring"],
+    answer: "Circular reasoning",
+    explanation: "Saying that people are chosen fairly restates the claim about the system. The speaker offers no evidence about how candidates are evaluated."
+  },
+  {
+    argument: "Why does the ad call this backpack the most durable one on the market? Because it lasts longer than every other backpack you can buy.",
+    options: ["Hasty generalization", "Appeal to authority", "Circular reasoning", "Bandwagon"],
+    answer: "Circular reasoning",
+    explanation: "Lasting longer is exactly what the ad means by being more durable. A comparison of wear tests would give shoppers an independent reason to believe it."
+  },
+  {
+    argument: "You asked whether the new playground will have wheelchair access. What I’d really like to highlight is the beautiful mural our local artists are painting there.",
+    options: ["Red herring", "Straw man", "False dilemma", "Appeal to authority"],
+    answer: "Red herring",
+    explanation: "The mural draws attention away from the question of whether children who use wheelchairs can enter the playground."
+  },
+  {
+    argument: "You want to know why I left three measurements out of my lab report. Can we talk about how much time I spent making those charts look good?",
+    options: ["Circular reasoning", "Post hoc", "Red herring", "Ad hominem"],
+    answer: "Red herring",
+    explanation: "The speaker shifts attention to the work that went into the charts, leaving the missing measurements unexplained."
+  },
+  {
+    argument: "We put up a plastic owl in the orchard on Friday. On Saturday we saw fewer birds, so the owl must have scared them away.",
+    options: ["Slippery slope", "Post hoc", "Appeal to authority", "Straw man"],
+    answer: "Post hoc",
+    explanation: "The timing alone cannot tell us what caused the drop in bird visits. Weather or changes in food supply could also explain it."
+  },
+  {
+    argument: "We changed the color of our online store’s checkout button on Monday. Sales went up on Tuesday, so the new color clearly did the trick.",
+    options: ["Bandwagon", "False dilemma", "Hasty generalization", "Post hoc"],
+    answer: "Post hoc",
+    explanation: "The speaker credits the color change solely because it happened first. A rise in visitors that day could also account for the extra sales."
+  },
+  {
+    argument: "Almost everyone in my history class picked 1912 on the practice quiz. That many people can’t be wrong, so I’m changing my answer to 1912 too.",
+    options: ["Hasty generalization", "Bandwagon", "Straw man", "Appeal to authority"],
+    answer: "Bandwagon",
+    explanation: "The student treats a popular answer as proof of a historical date. The whole class could share the same mistaken recollection."
+  },
+  {
+    argument: "The billboard says nine out of ten drivers in town use this brand of motor oil. That settles it for me. It must protect engines better than any other brand.",
+    options: ["Bandwagon", "Post hoc", "Red herring", "Slippery slope"],
+    answer: "Bandwagon",
+    explanation: "The driver uses the brand’s popularity to judge its performance. Sales figures alone tell us nothing about how well the oil protects engines."
   }
 ];
 
@@ -75,17 +195,34 @@ const next = document.querySelector("#next");
 const instructions = document.querySelector("#instructions");
 const sound = document.querySelector("#sound");
 
+const roundSize = 10;
+let round = [];
 let current = 0;
 let score = 0;
 let answered = false;
 let audio;
 
-document.querySelector("#count").textContent = questions.length + " questions";
-for (const question of questions) {
+document.querySelector("#count").textContent = roundSize + " questions";
+document.querySelector("#round-size").textContent = roundSize;
+document.querySelector("#bank-size").textContent = questions.length;
+for (let i = 0; i < roundSize; i++) {
   track.append(document.createElement("span"));
 }
 
+function shuffled(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 function startGame() {
+  round = shuffled(questions).slice(0, roundSize).map(question => ({
+    ...question,
+    options: shuffled(question.options)
+  }));
   current = 0;
   score = 0;
   cover.hidden = true;
@@ -94,13 +231,13 @@ function startGame() {
 }
 
 function updateScore() {
-  scoreLabel.textContent = "Score " + score + " / " + questions.length;
+  scoreLabel.textContent = "Score " + score + " / " + round.length;
 }
 
 function showQuestion() {
-  const question = questions[current];
+  const question = round[current];
   answered = false;
-  progress.textContent = "Question " + (current + 1) + " of " + questions.length;
+  progress.textContent = "Question " + (current + 1) + " of " + round.length;
   updateScore();
   for (let i = 0; i < track.children.length; i++) {
     track.children[i].classList.toggle("filled", i <= current);
@@ -128,7 +265,7 @@ function showQuestion() {
 function checkAnswer(selected) {
   if (answered) return;
   answered = true;
-  const question = questions[current];
+  const question = round[current];
   const correct = question.options.indexOf(question.answer);
   const isRight = selected === correct;
   if (isRight) score++;
@@ -159,14 +296,14 @@ function finishGame() {
   intro.hidden = true;
   cover.hidden = false;
   results.hidden = false;
-  document.querySelector("#final-score").textContent = score + " / " + questions.length;
+  document.querySelector("#final-score").textContent = score + " / " + round.length;
 
   let message;
-  if (score === questions.length) {
+  if (score === round.length) {
     message = "Perfect detective work! You caught every fallacy.";
-  } else if (score >= questions.length * 0.7) {
+  } else if (score >= round.length * 0.7) {
     message = "Sharp eye! You spotted most of the faulty arguments.";
-  } else if (score >= questions.length * 0.4) {
+  } else if (score >= round.length * 0.4) {
     message = "You’re picking up the clues. Try another round to catch the ones you missed.";
   } else {
     message = "Keep practicing, detective. Try asking what evidence supports each claim.";
@@ -208,7 +345,7 @@ sound.addEventListener("click", () => {
 
 next.addEventListener("click", () => {
   current++;
-  if (current === questions.length) finishGame();
+  if (current === round.length) finishGame();
   else showQuestion();
 });
 
