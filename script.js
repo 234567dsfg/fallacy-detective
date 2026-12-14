@@ -842,9 +842,9 @@ document.addEventListener("keydown", event => {
 
 const savedGameKey = "fallacy-detective:guide";
 
-function saveForGuide(event) {
+function saveForNavigation(event) {
   if (quiz.hidden && roundReview.hidden) return;
-  if (!event.target.closest('a[href^="guide.html"]') || event.ctrlKey || event.metaKey) return;
+  if (!event.target.closest('a[href^="guide.html"], a[href="analyze.html"]') || event.ctrlKey || event.metaKey) return;
   const game = {
     round, current, score, difficulty, selectedAnswer, soundOn: sound.ariaPressed === "true",
     timed: timed.checked, deadline, timeLeft, newRecord: !document.querySelector("#new-record").hidden
@@ -856,8 +856,8 @@ function saveForGuide(event) {
   }
 }
 
-document.querySelector(".page-nav").addEventListener("click", saveForGuide);
-reviewList.addEventListener("click", saveForGuide);
+document.querySelector(".page-nav").addEventListener("click", saveForNavigation);
+reviewList.addEventListener("click", saveForNavigation);
 
 window.addEventListener("pageshow", () => {
   showStartBest();

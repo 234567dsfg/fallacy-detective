@@ -5,6 +5,20 @@ const messages = {
   navigation: { en: "Main", zh: "主导航" },
   play: { en: "Play", zh: "答题" },
   guide: { en: "Guide", zh: "指南" },
+  analyze: { en: "Analyze", zh: "分析" },
+  analyzePrefix: { en: "Analyze an", zh: "分析" },
+  analyzeSubject: { en: "argument", zh: "论证" },
+  hintNote: { en: "This tool gives rough hints based on wording alone. It can’t determine whether an argument is sound.", zh: "本工具只在浏览器中匹配关键词和句式。结果仅供参考，可能漏判或误判，不能作为定论。" },
+  yourArgument: { en: "Your argument", zh: "你的论证" },
+  inputPrompt: { en: "Type or paste an argument in English or Chinese…", zh: "在这里输入或粘贴一段中文或英文论证……" },
+  check: { en: "Check", zh: "检查" },
+  clear: { en: "Clear", zh: "清空" },
+  tryExample: { en: "Try an example", zh: "试试这些例子" },
+  emptyArgument: { en: "Enter an argument or choose an example first.", zh: "请先输入一段论证，或选择一个例子。" },
+  possibleMatches: { en: "Possible fallacies", zh: "可能存在的谬误" },
+  noMatch: { en: "No familiar patterns found", zh: "未找到匹配的句式" },
+  noMatchTip: { en: "The wording didn’t trigger a rule. Check whether the reasons actually support the conclusion.", zh: "这段话没有触发匹配规则。请再想想，给出的理由真的能支持结论吗？" },
+  readGuide: { en: "View in Guide", zh: "查看指南" },
   language: { en: "Language", zh: "语言" },
   help: { en: "How to play", zh: "玩法说明" },
   sound: { en: "Sound", zh: "音效" },
@@ -124,7 +138,8 @@ function applyLanguage(value) {
   for (const button of languageButtons) {
     button.setAttribute("aria-pressed", String(button.dataset.lang === language));
   }
-  document.title = document.querySelector(".guide") ? t("guideTitle") + " | " + t("title") : t("title");
+  const page = document.querySelector(".guide") ? "guideTitle" : document.querySelector(".analyzer") ? "analyze" : null;
+  document.title = page ? t(page) + " | " + t("title") : t("title");
   window.dispatchEvent(new Event("localechange"));
 }
 
